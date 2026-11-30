@@ -130,7 +130,7 @@ what lawful basis is a business and legal call for each system, made with whoeve
   development, demos and small single-host use; choose deliberately before real data depends on it.
   The operator's policy (the user, 2026-11-16): a sealed copy of the master key in two places the operator
   controls; rotate it (re-wrap every subject key) only on a suspected leak or when someone who knew it leaves; build and
-  test the rotate step before the first real customer.
+  test the rotate step before any real person's data depends on the key.
 - **Vault backend:** keys are out of the application host's reach. It adds unseal on restart, TLS,
   scoped access policy, and snapshot/DR that must honour the erasure ledger.
 - **Demo and test data:** an erasure demo uses up its subject for good. Start each run from a fresh
@@ -150,6 +150,12 @@ what lawful basis is a business and legal call for each system, made with whoeve
   invoice's period.
 - The lawful basis for each kind of personal data, and what the privacy notice tells people.
 - Which key-service backend real data lives on, where its store is kept, and how it is backed up.
+- **Who is controller and who is processor.** The controller is the party whose own customers or contacts
+  the data is about, and who decides why it is kept. Where a product is sold on (a platform rents an environment
+  to a business, which sells a product to its own clients, whose end customers use it), the controller is the
+  party at the end that deals with those people; every party hosting it for them is a processor, acting on its
+  instructions and needing that in its terms. Say "whose customer", never "the customer": a system's
+  "customer" is one step of that chain, and erasure, retention and who may see the data follow from which.
 
 ## Starting a new system
 

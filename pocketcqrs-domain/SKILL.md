@@ -209,6 +209,15 @@ Each of these produced a real defect in this project.
   superuser: a superuser token lasts 24 hours. Mint a long-lived token with
   `POST /api/collections/users/impersonate/<id>` `{"duration": <seconds>}` as a superuser; resetting
   the account's password kills every token it had (that is the rotation).
+- **People signing in to a Go program's own pages** (pocketcqrs-extensions `staffsignin`, v0.9.0 on): OpenID
+  Connect with PKCE against the installation's identity provider (`staffsignin.FromEnv(prefix, defaultRole,
+  basePath)`, `Register(se, c, Hooks{SignedIn, Refused})`). The role comes from the person's groups,
+  `<party>:<role>`, only the program's own party counting (`<prefix>COMPANY`, `ParseRoles` for
+  `owner=manager,support`-style mapping), and is written to the auth record's role field, so `requiredRole`
+  applies to people as to machines. Keep the program's own session cookie **`SameSite=Lax`**, never Strict:
+  the sign-in ends in a redirect chain begun at the provider, and a browser holds a Strict cookie back from it,
+  so the first sign-in shows the sign-in page again until a refresh (cost a release in four systems; test
+  the cookie's attribute, since a scripted cookie jar never shows it).
 
 ## Personal data and erasure
 

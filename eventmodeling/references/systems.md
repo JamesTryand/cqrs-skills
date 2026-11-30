@@ -108,9 +108,11 @@ and `--system` once for all, once per document, or not at all (each document's s
 document, by its release id or path); its edges come from all of them, and two documents giving one edge id
 different ends or translations are refused.
 
-**Carrying it** is the host's and surface tooling's, never the model's: pocketcqrs-extensions v0.5.0's
+**Carrying it** is the host's and surface tooling's, never the model's: pocketcqrs-extensions' (v0.5.0 on)
 federation takes the tables (`PublisherConfig.Edges`, `IngestConfig.Edges`) over NATS JetStream, one user per
-system, each allowed only its own stream (or only its peer's, to read). The worked case is landing-pages:
+system, each allowed only its own stream (or only its peer's, to read). Since v0.8.0 set `IngestConfig.Receiver`
+to the receiving system's id: each receiver of one peer then has its own durable consumer and gets every message
+(before, two receivers of one peer shared a consumer and split the messages between them). The worked case is landing-pages:
 `backend/edges-e2e.sh`, and the n2 trial's `nats-trial`. dotnetcqrs (0.46.0) carries them too, with
 `JamesTryand.DotnetCqrs.Edges.Nats` (`EdgePublisher`, `EdgeIngest`): the same subjects, stream, durable consumer and
 command ids as federation, so either runtime can be on either end of an edge (checked both ways, through the
