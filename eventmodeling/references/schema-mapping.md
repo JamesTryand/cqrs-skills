@@ -42,7 +42,8 @@
   (`cqrs-patterns` rule 5).
 - **A field set by which event fired**: derivation `byEvent` with `values` (3.16.0).
 - **Who may send**: `requiredRole` on every command where anyone can sign up; `requiredOwnership`,
-  `scope` for finer rules. **Who may read**: `requiredRole`, `selfAccess`, `grantsAccess` on a view.
+  `scope` for finer rules. **Who may read**: `requiredRole`, `selfAccess`, `grantsAccess` on a view; `public: true` (6.3.0) for a
+  view anyone may read, said rather than left to a generator's default (never with personal data).
 - **Personal data**: `pii` on a field, `piiSubject`, and `dataSubjects.erasure` (see `cqrs-patterns`'
   `references/personal-data.md`).
 

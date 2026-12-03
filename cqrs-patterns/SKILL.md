@@ -120,7 +120,10 @@ The domain model is a directed graph. Messages cross its boundary in **three sha
    declares no permission is open to every signed-in caller, so where anyone can sign up,
    every command says who may send it (`requiredRole` at least), and each machine sender
    has its own role, not a superuser's. Both platforms enforce the declarations
-   (pocketcqrs ≥ 0.18.0, dotnetcqrs generated hosts ≥ 0.36.0).
+   (pocketcqrs ≥ 0.18.0, dotnetcqrs generated hosts ≥ 0.36.0). A view meant for anyone,
+   signed in or not, says `"public": true` (schema ≥ 6.3.0; pocketcqrs ≥ 0.35.0, dotnetcqrs ≥
+   0.54.0): never left to a generator's default, which has changed before, and never with
+   personal data or a narrowing rule (both are refused).
 10. **The model comes first, and a test must be able to fail.** Change the event model
     before the code. Write the scenario first and watch it fail. Fixtures must look like
     real data (real date formats, other people's rows present), or the test proves nothing.

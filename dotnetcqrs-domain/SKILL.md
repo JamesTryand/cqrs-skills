@@ -103,6 +103,9 @@ host").
 - **`selfAccess {subjectField, param}` and scope `grantsAccess`** (schema 3.8.0).
   - Holders of `requiredRole` see every row. Anyone else sees only their own rows, plus
     the rows a granting scope admits for them.
+- **`public: true`** (schema 6.3.0, 0.54.0): anyone reads every row; the generated query and
+  live routes are `AllowAnonymous()`, so the host's `RequireAuthorization()` does not close them.
+  Refused with `requiredRole`, `selfAccess` (by the schema) or a `pii` field (by the mapper).
   - Bound params ignore the value sent.
   - A route with these rules needs `resolveOwnRole` **and** `resolveSubjectId` wired; it
     fails closed (403) without them.
