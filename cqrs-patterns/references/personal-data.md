@@ -80,6 +80,9 @@ what lawful basis is a business and legal call for each system, made with whoeve
   erasure's reach (a real fault, found 2026-11-21). Send the search as a POST with the terms in the body
   (pocketcqrs v0.30.0 serves `POST /api/cqrs/rm/{collection}` with the same answer as the GET; an option refuses a
   personal term in a GET once callers have moved), and keep no request log in a system holding personal data.
+  To **follow** such a search as it changes, use the HTTP `QUERY` method on its live route, the terms in the body
+  (`QUERY /api/cqrs/rm/{collection}/live`, pocketcqrs v0.36.0; `QUERY` on the read route answers as the POST
+  does). Never read it again on a timer instead (`cqrs-patterns` rule 11).
 - **Delete a subject's blind index at erasure.** Kept, it still identifies someone who asked to be forgotten. The same
   address may then sign up again, as a new subject (the key service won't recreate the old key); say so in the privacy
   policy (the user, 2026-11-16).
