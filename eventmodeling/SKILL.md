@@ -53,6 +53,10 @@ are in `references/patterns.md`.
   `reason`; if there isn't one, it probably shouldn't exist.
 - **Modelling a source.** A scheduler, webhook, queue or provider is where a message comes from, not
   part of the model. Apply the boundary test in `cqrs-patterns` (and `references/boundary.md`).
+- **A job that looks for work.** When something outside must learn of a change (a page's file, a
+  payment to take, a deployment to make), draw the event leaving: an automation's call out, or an
+  outside output. Never a scheduled job that reads a view to see what's new: that is polling
+  (`cqrs-patterns` rule 11). A scheduler belongs in the story only where time is the trigger.
 - **Changing a generator or the schema to fit the model.** Stop and ask the user.
 - **The automation's to-do view.** Draw it with the user, because it is the method. But the generated
   reactor does not read it, and must not: put the facts the next command needs **on the trigger event**,

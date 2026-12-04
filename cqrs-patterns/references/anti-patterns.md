@@ -55,6 +55,33 @@ the lesson in each is what carried over.
   - A proposed "refresh until changed" helper (rejected).
 - **Fix:** live views (subscription and push), and render the command's own outcome.
 
+## Jobs and workers that poll for what an event already says
+
+- **Symptom:** a scheduled job or worker loop reads a read model (or asks a system) on a timer
+  to find what changed: "every N minutes, list what's Raised / Requested / on sale". Changes
+  arrive late, by up to the interval, and the cure offered is always a shorter interval.
+- **Cases (all found in one sweep, 2026-12-04, after the user asked why the first was polling):**
+  - A page's listing file was agreed as "written whenever commerce's listing for that page
+    changes (an outside output)", and was built as an hourly job reading the offerings read
+    model, because the deployment tool's job template was at hand. The question then put to
+    the user was how often to poll.
+  - A receiver read commerce's charges read model every 15 minutes for charges `Raised`, then
+    took them at the payment processor: work found by polling a projection, about money.
+  - A deployment worker read the releases read model every 10 seconds for `Requested`
+    releases, and looked for new tags (the git host can announce them).
+  - A dashboard refreshed its panels with `hx-trigger="every 2s"` on a platform with live
+    views built in.
+  - Daily checks (an inventory of what was applied, a model check, a dead-letter alert) that
+    could follow the deployment, the tag or the dead letter as it happens: up to a day late.
+  - An outbox sender scanned every half second for new work, rather than sending at once and
+    keeping the timer only for retries that are due later.
+  - An end-to-end demonstration waited in sleep loops for state to appear.
+- **Fix:** put the work on the event. An automation reacts and calls out (the answer comes
+  back as a command), or the event leaves as an outside output to whatever a source
+  configuration names; screens subscribe to live views. Keep a scheduler only where the clock
+  is the trigger, and a poll only where a written, strong technical argument says the other
+  side can't or mustn't push (rule 11). Convenience is not that argument.
+
 ## Retry-with-sleep to paper over a design
 
 - **Symptom:** `Thread.Sleep` or `Task.Delay` in a retry loop on a production path.

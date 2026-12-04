@@ -1,6 +1,6 @@
 ---
 name: cqrs-patterns
-description: "The architectural rules for event-sourced CQRS systems (dotnetcqrs, pocketcqrs, and the applications built on them): the one-way data flow, where invariants live, what read models may and may not be used for, projections, automations/process managers, eventual consistency, live views, access rules, removal, rebuilds, model-first testing, and personal data (GDPR: PII fields, erasure, the key service). Use BEFORE designing or changing any decider, projection, reactor/automation, query route, read model, command authorization, or a UI that shows read models; whenever tempted to poll, retry with a sleep, wait for a projection to catch up, read a projection on the write path, or add a lock; whenever modelling a timer, schedule, webhook, ingress or call to an outside system (the boundary: messages enter and leave, sources are not in the model); and when reviewing or auditing such code. Runtime-specific workflow is in dotnetcqrs-domain and pocketcqrs-domain; this skill is the paradigm both follow."
+description: "The architectural rules for event-sourced CQRS systems (dotnetcqrs, pocketcqrs, and the applications built on them): the one-way data flow, where invariants live, what read models may and may not be used for, projections, automations/process managers, eventual consistency, live views, access rules, removal, rebuilds, model-first testing, and personal data (GDPR: PII fields, erasure, the key service). Use BEFORE designing or changing any decider, projection, reactor/automation, query route, read model, command authorization, or a UI that shows read models; whenever tempted to poll (screens or jobs), retry with a sleep, wait for a projection to catch up, read a projection on the write path, or add a lock; whenever modelling a timer, schedule, webhook, ingress or call to an outside system (the boundary: messages enter and leave, sources are not in the model); and when reviewing or auditing such code. Runtime-specific workflow is in dotnetcqrs-domain and pocketcqrs-domain; this skill is the paradigm both follow."
 ---
 
 # CQRS patterns: follow the data flow
@@ -130,6 +130,26 @@ The domain model is a directed graph. Messages cross its boundary in **three sha
     Verify runs a command scenario's authorization before its decider, over read models
     built from its given events, and an error scenario passes only on its own message: give
     a command `scope` its `message` (schema 4.0.0) so a refusal scenario can name it.
+11. **Polling is an anti-pattern: follow changes by subscribing to them.** This holds for
+    every part of the system, not only screens: jobs, workers, receivers, sidecars, dashboards,
+    tests. Something downstream learns of a change because the change is pushed to it: an
+    automation reacting to the event, a call out (ext-caller) carrying it, an outside output
+    after it, or a subscription to the view. It never learns by asking again on a timer
+    ("every 5 minutes, read the read model and see what's new").
+    - **A timer that reads a read model to find work is polling,** however long its interval.
+      Making it faster only polls more. The work belongs on the event that created it.
+    - **The clock is not polling.** When time itself is the trigger (a period ends, a day
+      closes, a retention deadline passes, a backup is due), a scheduler is the right source:
+      it sends the command that says so, carrying "today" (the boundary, below).
+    - **Polling is allowed only with a strong technical argument,** written where it is built
+      (the design note or README) and saying why subscribing won't do: the outside system
+      can't tell you (no webhook, no feed), or isn't allowed to reach you (a security
+      boundary). **Immediate convenience is never that argument:** "a scheduled job was
+      quicker to set up", "sctl only had a job template", "it's only hourly". If the means to
+      subscribe is missing, build it, or ask.
+    - A timer kept as a **fallback** beside a subscription (an engine woken on append that
+      also ticks, in case a wake is missed) is fine; a timer that is the only way of learning
+      is not.
 
 ## Before you write code that…
 
@@ -145,6 +165,8 @@ The domain model is a directed graph. Messages cross its boundary in **three sha
 | add a command with no `requiredRole` (or other permission) | declare who may send it; test a caller without the role is refused |
 | give a scheduled job or intake a superuser token | give it its own account and role, and a long-lived token kept on its host |
 | test eventual state with a sleep or polling loop | await the engine's catch-up once (a test-only barrier), or subscribe |
+| schedule a job, worker loop or `hx-trigger="every …"` that reads a read model or outside system to see what changed | react to the event (an automation, a call out, an outside output) or subscribe to the view; poll only with a written strong technical argument (rule 11), never for convenience |
+| make a poll more frequent so changes show sooner | that's still polling: move the work onto the event |
 | put a cron expression, webhook URL, signature scheme or timer service into the model | model the command the source sends; configure the source in surface tooling |
 | change a generator or the schema so it can carry a timer, schedule, ingress or effect | stop: apply the boundary test, and ask the user |
 | read the clock in a decider to see whether something is due | carry "today" on the command; store the deadline in the stream |
