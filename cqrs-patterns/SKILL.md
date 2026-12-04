@@ -140,7 +140,7 @@ The domain model is a directed graph. Messages cross its boundary in **three sha
       Making it faster only polls more. The work belongs on the event that created it.
     - **The clock is not polling.** When time itself is the trigger (a period ends, a day
       closes, a retention deadline passes, a backup is due), a scheduler is the right source:
-      it sends the command that says so, carrying "today" (the boundary, below).
+      it sends the command that says so, carrying "today" (the boundary, above).
     - **Polling is allowed only with a strong technical argument,** written where it is built
       (the design note or README) and saying why subscribing won't do: the outside system
       can't tell you (no webhook, no feed), or isn't allowed to reach you (a security
