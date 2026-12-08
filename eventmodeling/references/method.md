@@ -67,7 +67,9 @@ two-state one: the small ones are where gaps hide (the user, 2026-11-16).
 Four checks (the hub's `statemachine_check.py` checks most of them):
 
 1. **Totality**: every state-and-command pair has an answer.
-2. **Reachability**: every state can be reached from the start.
+2. **Reachability**: every state can be reached from the start. A state reached only by events recorded before
+   its command was retired names that in a `(history)` row (state `(history)`, command a dash, the state and the
+   events): the model keeps those events, and no command still produces them.
 3. **Termination**: a terminal state refuses everything, by name.
 4. **Event grounding**: every event a cell names exists, and every event is produced somewhere.
 
