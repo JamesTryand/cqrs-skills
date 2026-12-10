@@ -29,7 +29,7 @@ user's words.
 | 6. Swimlanes | propose who owns which events (teams or systems: Conway's law) | the timeline grouped by lane |
 | 6b. State machines | for **every** aggregate, a states-by-commands table, every pair filled | the table and its four checks |
 | 7. Scenarios | one Given/When/Then per rule, refusals included; ask three times "is there a rule we haven't covered?" | scenarios in prose |
-| Completeness | trace every field to where it comes from and where it goes | the gaps; each unknown becomes a hotspot |
+| Completeness | trace every field to where it comes from and where it goes; each event field is one fact (no packed values), and a value from another domain arrives by that domain's event, never a query (`cqrs-patterns` rule 12) | the gaps; each unknown becomes a hotspot |
 | Boundary | apply the boundary test to everything that enters or leaves | which messages cross, with no sources |
 | Systems | if lanes are really separate systems, split the model (`references/systems.md`) | the systems and the links between them |
 | JSON | write the document; run the checks below | the generator's report, read out |

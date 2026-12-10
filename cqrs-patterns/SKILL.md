@@ -150,6 +150,28 @@ The domain model is a directed graph. Messages cross its boundary in **three sha
     - A timer kept as a **fallback** beside a subscription (an engine woken on append that
       also ticks, in case a wake is missed) is fine; a timer that is the only way of learning
       is not.
+12. **Events are the backbone: normalised facts, flat views.** (The designer, 2026-12-10:
+    "the events are historical facts about the system ... the data is correct as it has
+    entered the system"; "everything else feeds from events".)
+    - **An event is a historical fact, in third normal form.** One fact, atomic values,
+      relationships as ids. A value as it entered the system is a fact of that event, not a
+      copy: "the price as it was when bought" belongs on the purchase event.
+    - **Another domain's values arrive as that domain's events.** When the price changes, the
+      price's owner publishes the change and every system that needs it is told; each keeps
+      its own copy from the events it has seen. It never queries the other domain ad hoc to
+      decide or to show something. Within one system, rule 3 stands (a read for context,
+      stamped onto the event).
+    - **Views are in first normal form, built only from events.** Flat rows that may repeat
+      data freely, shaped for the question they answer.
+    - **Why:** the events carry the underlying relationships, concrete enough to be used and
+      abstract enough to last, so a new scenario needs a new view or a new subscriber, not a
+      changed event.
+    - **What it does not mean:** events reduced to references only; or an existing event
+      rewritten or retyped to conform. Events stay immutable and additive; a new shape is a
+      new event type, with an upcast.
+    - **The test:** does a field pack several facts into one value (a `name=value,...`
+      string), or does a system ask another domain for a value it could have been told? Then
+      the model needs a field per fact, or a published event and a subscriber.
 
 ## Before you write code that…
 
@@ -170,6 +192,8 @@ The domain model is a directed graph. Messages cross its boundary in **three sha
 | put a cron expression, webhook URL, signature scheme or timer service into the model | model the command the source sends; configure the source in surface tooling |
 | change a generator or the schema so it can carry a timer, schedule, ingress or effect | stop: apply the boundary test, and ask the user |
 | read the clock in a decider to see whether something is due | carry "today" on the command; store the deadline in the stream |
+| ask another domain for a value (a price, a limit, a status) to decide or to show it | subscribe to that domain's events and keep your own copy (rule 12) |
+| pack several facts into one event field (`a=1,b=2`) | one field per fact; a new event type if the shape changes (rule 12) |
 
 ## Runtime notes
 
