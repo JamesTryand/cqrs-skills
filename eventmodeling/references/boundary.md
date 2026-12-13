@@ -17,7 +17,7 @@ and ask the user (hub decision `0033`).
 | an outside input (a message enters, nothing goes back) | a command no screen and no person sends ("payment arrived", "a period has ended") |
 | an outside output (a message leaves, nothing comes back) | a message that leaves after an event |
 
-## Settled (the user, 2026-11-14 and 15, hub `QUESTIONS.md` I1-I8)
+## Settled (the user, 2026-11-14 and 15, hub QUESTIONS I1-I8)
 
 - **A delay's length is model data** ("grace lasts 7 days"); only firing the timer is a source's job.
 - **No cancelling a delay by events**: the decider's own checks make a late message harmless.
