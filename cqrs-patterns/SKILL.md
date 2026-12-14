@@ -173,6 +173,13 @@ The domain model is a directed graph. Messages cross its boundary in **three sha
       string), or does a system ask another domain for a value it could have been told? Then
       the model needs a field per fact, or a published event and a subscriber.
 
+13. **Decide before the step that cannot be taken back.** Money taken, a message sent, something removed: every
+    rule that can refuse is decided, and its yes recorded in the stream that owns it, before that step is asked for.
+    What the outside then reports is a fact: the commands that follow it keep only protection against repeats, and
+    never refuse on a rule of the domain. The only refusal after a payment is the payment itself failing. A rule
+    that "compensates" afterwards (refund it, hold it, set it aside) means the order is wrong. (The designer,
+    2026-12-14, on a second purchase that was charged and then refused "already subscribed".)
+
 ## Before you write code that…
 
 | You're about to… | Stop and do instead |
