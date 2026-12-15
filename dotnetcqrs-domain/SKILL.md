@@ -77,6 +77,8 @@ host").
 
 ## What verify runs
 
+**Testing a subscriber** (`cqrs-patterns` rule 14): give the system the public events it subscribes to, shaped as their owner publishes them, and assert its own view and the commands it sends. It needs no other system, fake or contract file; fakes are for outside systems behind a call out. When an event it subscribes to changes, its code and tests change with it.
+
 - **Command scenarios:** the generated `CommandAuthorization` first, then the decider, as the
   gateway does (since 0.31.0). The read models the command's authorization reads (a
   `requiredOwnership.via`, a `scope`) are built from the scenario's given events. A scenario

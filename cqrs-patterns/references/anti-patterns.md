@@ -127,8 +127,11 @@ the lesson in each is what carried over.
   - Verify ran only the decider, so an error scenario about a scope refusal was reported as
     accepted. Both stacks now run the command's authorization first (dotnetcqrs 0.31.0,
     pocketcqrs 0.15.0).
+  - A program tested against a fake of another system's read routes passed while the real routes differed (the
+    fake had been written from belief); a contract file between them pinned the shape but kept the coupling.
 - **Fix:** seed other people's rows, use real data shapes, and run the new test against the
-  old code to see it fail.
+  old code to see it fail. Test a subscriber by giving it the owner's events: nothing of the other system is needed
+  (`cqrs-patterns` rule 14).
 
 ## A source modelled in the graph
 

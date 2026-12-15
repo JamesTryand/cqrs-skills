@@ -280,6 +280,8 @@ generator. The model has only the commands they send. See the boundary section i
 
 ## Verifying your work
 
+**Testing a subscriber** (`cqrs-patterns` rule 14): give the system the public events it subscribes to, shaped as their owner publishes them, and assert its own view and the commands it sends. It needs no other system, fake or contract file; fakes are for outside systems behind a call out. When an event it subscribes to changes, its code and tests change with it.
+
 Do not report a domain as working because the code looks right. Send the command, assert the
 events came back, and assert the read model reached its **final** state — a row that merely
 exists may be half-projected if two events feed it. The project's own smoke suite

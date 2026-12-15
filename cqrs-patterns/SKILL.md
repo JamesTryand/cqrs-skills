@@ -126,7 +126,8 @@ The domain model is a directed graph. Messages cross its boundary in **three sha
    personal data or a narrowing rule (both are refused).
 10. **The model comes first, and a test must be able to fail.** Change the event model
     before the code. Write the scenario first and watch it fail. Fixtures must look like
-    real data (real date formats, other people's rows present), or the test proves nothing.
+    real data (real date formats, other people's rows present), or the test proves nothing. A system's tests need no
+    other system (rule 14, Testing).
     Verify runs a command scenario's authorization before its decider, over read models
     built from its given events, and an error scenario passes only on its own message: give
     a command `scope` its `message` (schema 4.0.0) so a refusal scenario can name it.
@@ -197,14 +198,33 @@ The domain model is a directed graph. Messages cross its boundary in **three sha
       new fact is a new event type, rule 12). (2) Subscribe to it, and build a view the consumer owns, shaped for
       its own question. (3) Start the subscription at the earliest event that could matter, not when the data is
       needed: the data is already there, ready and waiting, when the step that needs it arrives. (4) Test the
-      consumer by giving it those events; nothing of the other system has to be running, faked or contracted.
+      consumer by giving it those events (see **Testing**, below).
     - **Example (industry).** A multi-page data collection: the data from page 2 was emitted as an event as soon as
       it was entered, so the services behind steps 8 and 9 had already built what they needed from it. When step 8
       arrived there was nothing to fetch and nothing to optimise.
+    - **Views are for the context's own parts.** Whatever is displayed on a page may query its own context's views,
+      and a page may be assembled from several contexts (a micro-frontend, which plays well with htmx): each part
+      asks its own backend. A command sent from the browser reaches the other parts through the backends' event flow.
+      (Hypothetical: a navigation bar shows the user's name. The user-admin part is another context, and the user
+      changes their name there. The navigation's backend subscribes to the identity context's name-changed event and
+      updates its own view; the navigation reads that.)
+    - **A command to another context is fine; waiting for its answer is not.** Send it, and take the outcome as an
+      event that comes back, subscribed to like any other. Blocking on a reply as if it were a function call
+      (RPC) is the anti-pattern. RPC is not needed inside a context nor between contexts.
     - **What stays allowed.** The three shapes of crossing the graph's boundary (a call out to an *outside*
       system and its answer; an outside input; an outside output: the payment processor, the identity provider, a
-      git host, mail). Those are not our contexts. A person's browser reading the system's own views is not a
-      crossing either.
+      git host, mail). The ext-caller is the one place RPC lives: a wrapper for calling outside systems. Those are
+      not our contexts. The key service (cryptoshredding) also stays a service call, until a way that fits message
+      passing is found: it is so low in the stack that its cost is felt everywhere, which is why personal data is kept
+      in its own scope (see the personal-data reference). Operator tools that act on the world (`sctl`) have side
+      effects by nature; a probe or drill that can work by message passing should.
+    - **Testing.** A consumer is tested alone, with no other system running, faked, stubbed or reached through a
+      contract file: its test gives it the events it subscribes to (shaped as the owner publishes them) and asserts
+      the view it keeps and the commands it sends. What it needs to know about the other system is the public
+      event's shape, and the connecting document checks that shape on both sides. When an event changes (a new
+      version, or a new type), every system that subscribes to it is changed with it, its code and its tests, and the
+      link check fails until it is. Fakes remain only for outside systems behind an ext-caller. Smoke tests across
+      the running whole are still worth having: they check the wiring, never the logic.
     - **The test:** does program A, to decide, show or act, send an HTTP request to a read route of program B
       (or open B's database, volume or log)? Then A must subscribe to B's events and keep its own view. A
       contract file plus a conformance test between them makes the coupling safe to change, not absent: it does
