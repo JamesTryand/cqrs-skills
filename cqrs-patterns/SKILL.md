@@ -180,6 +180,40 @@ The domain model is a directed graph. Messages cross its boundary in **three sha
     that "compensates" afterwards (refund it, hold it, set it aside) means the order is wrong. (The designer,
     2026-12-14, on a second purchase that was charged and then refused "already subscribed".)
 
+14. **Bounded contexts never read each other's views or ask each other questions: they subscribe.** (The
+    designer, 2026-12-15: "The correct pattern is to subscribe to the events that have the data that they need and
+    populate a view that they control in their own scope. This way systems do not depend upon the views of other
+    systems and avoid that coupling. This will simplify the testing since they don't need to reach into other
+    systems.") This is a principle of CQRS and event sourcing, not a preference, and it is an **anti-pattern**
+    to build the other way.
+    - **A bounded context is one deployable program** (one `.exe` or service, with its own event store). Inside one
+      context any part may read any of its own views: that is not a problem. **Across** contexts the only
+      traffic is events and messages (rule 12's published events, and the commands the carrier delivers). Between
+      our systems there is never a GET on another context's read route, a query, or a command whose answer is
+      needed to carry on. A small program beside a context (a receiver, a period check, a retention job, an
+      intake, a page maker) is a context of its own for this rule: it keeps its own view or it is not allowed to
+      need the data.
+    - **What to do instead.** (1) Find the owner's event that carries the data (or ask for a published event; a
+      new fact is a new event type, rule 12). (2) Subscribe to it, and build a view the consumer owns, shaped for
+      its own question. (3) Start the subscription at the earliest event that could matter, not when the data is
+      needed: the data is already there, ready and waiting, when the step that needs it arrives. (4) Test the
+      consumer by giving it those events; nothing of the other system has to be running, faked or contracted.
+    - **Example (industry).** A multi-page data collection: the data from page 2 was emitted as an event as soon as
+      it was entered, so the services behind steps 8 and 9 had already built what they needed from it. When step 8
+      arrived there was nothing to fetch and nothing to optimise.
+    - **What stays allowed.** The three shapes of crossing the graph's boundary (a call out to an *outside*
+      system and its answer; an outside input; an outside output: the payment processor, the identity provider, a
+      git host, mail). Those are not our contexts. A person's browser reading the system's own views is not a
+      crossing either.
+    - **The test:** does program A, to decide, show or act, send an HTTP request to a read route of program B
+      (or open B's database, volume or log)? Then A must subscribe to B's events and keep its own view. A
+      contract file plus a conformance test between them makes the coupling safe to change, not absent: it does
+      not make it right.
+    - **Where it came from:** rule 12 already said "never queries the other domain ad hoc to decide or to show
+      something", and was read as covering a domain's values, not a tool that reads another system's views to act
+      (a receiver reading commerce's money to return, 2026-12-15). It covers every program across a context
+      boundary. Existing breaches are listed in the hub (`AUDIT-cross-context.md`) and are refactored, not copied.
+
 ## Before you write code that…
 
 | You're about to… | Stop and do instead |
@@ -201,6 +235,8 @@ The domain model is a directed graph. Messages cross its boundary in **three sha
 | read the clock in a decider to see whether something is due | carry "today" on the command; store the deadline in the stream |
 | ask another domain for a value (a price, a limit, a status) to decide or to show it | subscribe to that domain's events and keep your own copy (rule 12) |
 | pack several facts into one event field (`a=1,b=2`) | one field per fact; a new event type if the shape changes (rule 12) |
+| call another bounded context's read route or view (an HTTP GET, a query, its database), or send it a command and wait for the answer, to decide, show or act | subscribe to its events from the earliest one that could matter and keep your own view; test with those events (rule 14) |
+| add a contract file and a conformance test so a cross-context read is "safe" | that only pins the coupling: remove it by subscribing (rule 14) |
 
 ## Runtime notes
 

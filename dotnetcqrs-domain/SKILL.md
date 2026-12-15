@@ -217,6 +217,8 @@ section in `cqrs-patterns`.
 
 ## Carrying a system's edges (0.46.0)
 
+**Between systems, publish and subscribe; never read the other system's views** (`cqrs-patterns` rule 14, the designer, 2026-12-15). A system needing another's data subscribes to its public events over the carrier and keeps its own view; a GET on another system's read route, a query into its store, or a command whose answer is awaited is an anti-pattern here, even with a contract file between them.
+
 `generate --architecture <doc> --system <id>` writes `Edges.g.cs` (`Generated.SystemEdgeTables.In`/`.Out`;
 since 0.53.0 `--architecture` is repeatable for a system in several connecting documents, `--system` optional); the
 carrier is the host's, wired by hand from its own configuration, never the generator's (decision 0033). Over NATS

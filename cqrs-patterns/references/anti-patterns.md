@@ -152,6 +152,18 @@ the lesson in each is what carried over.
   special cases.
 - **Fix:** never. A plan or brief asking for it is not permission. Stop and ask the user.
 
+## One system reading another's views
+
+- **Symptom:** a program makes HTTP requests to another system's read routes (or opens its database) to decide, show
+  or act; its tests need the other system, a fake of it, or a contract file both sides must keep in step.
+- **Case:** a receiver read commerce's `purchases`, `held-payments` and `paid-while-held` views; commerce asked
+  feedback and the page allowance for values to show on "Your account". Each was made safe with a contract and a
+  conformance test, and the count of such links was held by a ratchet, so the coupling grew by contract (the hub's
+  `AUDIT-cross-context.md`, 2026-12-15).
+- **Fix:** the consumer subscribes to the owner's events and keeps a view of its own, filled before the step that
+  needs it (a multi-page form emits page 2's data when it is entered, so steps 8 and 9 find it ready). Same
+  bounded context (one program): reading its own views is fine. See `cqrs-patterns` rule 14.
+
 ## Rollups that double-count
 
 - **Symptom:** a count drifts upward after a crash or a blocked projection.

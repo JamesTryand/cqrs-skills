@@ -114,6 +114,8 @@ version bump. It still ships as one binary: all of pocketcqrs with the domains c
 
 ## The maturity path: how a system grows
 
+**Between systems, publish and subscribe; never read the other system's views** (`cqrs-patterns` rule 14, the designer, 2026-12-15). A system needing another's data subscribes to its public events over the carrier and keeps its own view; a GET on another system's read route, a query into its store, or a command whose answer is awaited is an anti-pattern here, even with a contract file between them.
+
 A system moves along one path, a step at a time, and only when a step is worth it:
 
 1. **JavaScript functions on the stock server.** The model is imported into `pb_functions/`, plus any
