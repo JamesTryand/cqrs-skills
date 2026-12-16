@@ -219,7 +219,7 @@ section in `cqrs-patterns`.
 
 ## Carrying a system's edges (0.46.0)
 
-**Between systems, publish and subscribe; never read the other system's views** (`cqrs-patterns` rule 14, the designer, 2026-12-15). A system needing another's data subscribes to its public events over the carrier and keeps its own view; a GET on another system's read route, a query into its store, or a command whose answer is awaited is an anti-pattern here, even with a contract file between them.
+**Between systems, publish and subscribe; never read the other system's views** (`cqrs-patterns` rule 14, the designer, 2026-12-15). A system needing another's data subscribes to its public events over the carrier and keeps its own view; a GET on another system's read route, a query into its store, or a command whose answer is awaited is an anti-pattern here, even with a contract file between them. A storeless helper that reads and commands only one system (a period check, an intake) is part of that system; one that reaches two is a system of its own (rule 14, 2026-12-16).
 
 `generate --architecture <doc> --system <id>` writes `Edges.g.cs` (`Generated.SystemEdgeTables.In`/`.Out`;
 since 0.53.0 `--architecture` is repeatable for a system in several connecting documents, `--system` optional); the

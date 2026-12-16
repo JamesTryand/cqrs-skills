@@ -187,19 +187,22 @@ The domain model is a directed graph. Messages cross its boundary in **three sha
     systems and avoid that coupling. This will simplify the testing since they don't need to reach into other
     systems.") This is a principle of CQRS and event sourcing, not a preference, and it is an **anti-pattern**
     to build the other way.
-    - **A bounded context is one deployable program** (one `.exe` or service, with its own event store). Inside one
-      context any part may read any of its own views: that is not a problem. **Across** contexts the only
+    - **A bounded context is one deployable program** (one `.exe` or service, with its own event store), together
+      with the storeless helpers that serve it alone (below). Inside one context any part may read any of its own
+      views: that is not a problem. **Across** contexts the only
       traffic is events and messages (rule 12's published events, and the commands the carrier delivers). Between
       our systems there is never a GET on another context's read route, a query, or a command whose answer is
       needed to carry on.
     - **A helper with no event store of its own belongs to the context it serves** when it reads and commands that
       one context alone, and everything else it takes in is a clock, the outside world, a doorway (a form, a
-      processor's notification) or events it subscribes to (a period check, a listing, an intake, a deploy worker).
+      processor's notification) or events it subscribes to (a period check, a listing, an intake, a day-close job).
       It may read that context's views. A helper that reads or commands two contexts is a context of its own: it
       subscribes and keeps its own view, or it is not allowed to need the data (the designer, 2026-12-16).
     - **Plain HTTP that is fine:** a push from the outside world through a doorway, and a clock-triggered command to
-      the one context a job serves. One context posting to another to have it act (even through its outbox) moves
-      onto the carrier as an event the other subscribes to.
+      the one context a job serves. HTTP used as a messaging transport (a websocket, a callback) is fine, and so is
+      REST exposed for outside systems that are not message-driven. A context calling out and waiting for the
+      answer does it in its ext-caller (the designer, 2026-12-16). One context posting to another to have it act
+      (even through its outbox) moves onto the carrier as an event the other subscribes to.
     - **What to do instead.** (1) Find the owner's event that carries the data (or ask for a published event; a
       new fact is a new event type, rule 12). (2) Subscribe to it, and build a view the consumer owns, shaped for
       its own question. (3) Start the subscription at the earliest event that could matter, not when the data is
@@ -214,8 +217,8 @@ The domain model is a directed graph. Messages cross its boundary in **three sha
       (Hypothetical: a navigation bar shows the user's name. The user-admin part is another context, and the user
       changes their name there. The navigation's backend subscribes to the identity context's name-changed event and
       updates its own view; the navigation reads that.)
-    - **A command to another context is fine; waiting for its answer is not.** Send it, and take the outcome as an
-      event that comes back, subscribed to like any other. Blocking on a reply as if it were a function call
+    - **A command to another context is fine when the carrier delivers it; waiting for its answer is not.** Send it
+      on the carrier (not as a plain HTTP post between our systems), and take the outcome as an event that comes back, subscribed to like any other. Blocking on a reply as if it were a function call
       (RPC) is the anti-pattern. RPC is not needed inside a context nor between contexts.
     - **What stays allowed.** The three shapes of crossing the graph's boundary (a call out to an *outside*
       system and its answer; an outside input; an outside output: the payment processor, the identity provider, a
@@ -229,10 +232,12 @@ The domain model is a directed graph. Messages cross its boundary in **three sha
       the view it keeps and the commands it sends. What it needs to know about the other system is the public
       event's shape, and the connecting document checks that shape on both sides. When an event changes (a new
       version, or a new type), every system that subscribes to it is changed with it, its code and its tests, and the
-      link check fails until it is. Fakes remain only for outside systems behind an ext-caller. Smoke tests across
+      link check fails until it is. Fakes remain only for outside systems behind an ext-caller. A storeless helper
+      is part of its context, so its tests may run or fake that one context; a helper that needs a second system
+      faked is a sign it crosses. Smoke tests across
       the running whole are still worth having: they check the wiring, never the logic.
     - **The test:** does program A, to decide, show or act, send an HTTP request to a read route of program B
-      (or open B's database, volume or log)? Then A must subscribe to B's events and keep its own view. A
+      (or open B's database, volume or log), A not being a storeless helper that serves B alone? Then A must subscribe to B's events and keep its own view. A
       contract file plus a conformance test between them makes the coupling safe to change, not absent: it does
       not make it right.
     - **Where it came from:** rule 12 already said "never queries the other domain ad hoc to decide or to show
@@ -263,6 +268,7 @@ The domain model is a directed graph. Messages cross its boundary in **three sha
 | pack several facts into one event field (`a=1,b=2`) | one field per fact; a new event type if the shape changes (rule 12) |
 | call another bounded context's read route or view (an HTTP GET, a query, its database), or send it a command and wait for the answer, to decide, show or act | subscribe to its events from the earliest one that could matter and keep your own view; test with those events (rule 14) |
 | add a contract file and a conformance test so a cross-context read is "safe" | that only pins the coupling: remove it by subscribing (rule 14) |
+| add a helper (a job, a receiver, a maker) that reads or commands two of our systems | it is a context of its own: have it subscribe and keep its own view, or split it so each part serves one system (rule 14) |
 
 ## Runtime notes
 
