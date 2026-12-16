@@ -191,9 +191,15 @@ The domain model is a directed graph. Messages cross its boundary in **three sha
       context any part may read any of its own views: that is not a problem. **Across** contexts the only
       traffic is events and messages (rule 12's published events, and the commands the carrier delivers). Between
       our systems there is never a GET on another context's read route, a query, or a command whose answer is
-      needed to carry on. A small program beside a context (a receiver, a period check, a retention job, an
-      intake, a page maker) is a context of its own for this rule: it keeps its own view or it is not allowed to
-      need the data.
+      needed to carry on.
+    - **A helper with no event store of its own belongs to the context it serves** when it reads and commands that
+      one context alone, and everything else it takes in is a clock, the outside world, a doorway (a form, a
+      processor's notification) or events it subscribes to (a period check, a listing, an intake, a deploy worker).
+      It may read that context's views. A helper that reads or commands two contexts is a context of its own: it
+      subscribes and keeps its own view, or it is not allowed to need the data (the designer, 2026-12-16).
+    - **Plain HTTP that is fine:** a push from the outside world through a doorway, and a clock-triggered command to
+      the one context a job serves. One context posting to another to have it act (even through its outbox) moves
+      onto the carrier as an event the other subscribes to.
     - **What to do instead.** (1) Find the owner's event that carries the data (or ask for a published event; a
       new fact is a new event type, rule 12). (2) Subscribe to it, and build a view the consumer owns, shaped for
       its own question. (3) Start the subscription at the earliest event that could matter, not when the data is
