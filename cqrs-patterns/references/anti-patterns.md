@@ -165,7 +165,7 @@ the lesson in each is what carried over.
   `AUDIT-cross-context.md`, 2026-12-15).
 - **Fix:** the consumer subscribes to the owner's events and keeps a view of its own, filled before the step that
   needs it (a multi-page form emits page 2's data when it is entered, so steps 8 and 9 find it ready). Same
-  bounded context (one program, or a storeless helper that reads and commands only it): reading its own views is fine. See `cqrs-patterns` rule 14.
+  bounded context (one program): reading its own views is fine. A doorway or clock job deciding from a context's views is wrong-shaped (rule 14's three rules). See `cqrs-patterns` rule 14.
 
 ## Rollups that double-count
 
