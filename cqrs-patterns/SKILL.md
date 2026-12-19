@@ -196,9 +196,9 @@ The domain model is a directed graph. Messages cross its boundary in **three sha
       1. **Our systems tell each other things only by events.**
       2. **A message from outside comes in through a doorway.** The doorway checks the message is genuine and new,
          and turns it into a command for the context that owns that fact. It decides nothing else, and keeps only
-         what it needs to check messages and translate outside ids to ours. A doorway serves one owner: one that passes
-         outside messages to two of our contexts commands both, so it is a context of its own, with its own store,
-         and reaches the others by events (the designer, 2026-12-19).
+         what it needs to check messages and translate outside ids to ours. A doorway serves one owner: a doorway serving
+         two of our contexts is a context of its own (the designer, 2026-12-19). Being a context, it keeps its own
+         store and reaches the others only by events (rule 1 above).
          A clock is a doorway too: it sends one command ("today is this day") and the owner decides what is due.
       3. **A call out to the outside world is made by the owner.** It records its decision as an event; its own
          ext-caller makes the call from that event; the answer comes back to the same owner as a command.
