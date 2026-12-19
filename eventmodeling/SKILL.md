@@ -1,6 +1,6 @@
 ---
 name: eventmodeling
-description: "Event Modeling as a method, done with the user, ending in an EventModel document (eventmodelschema 6.4.0) that pocketcqrs or dotnetcqrs generates and verifies: brainstorm the events, plot them as a story, storyboard the screens, find the commands and views, swimlanes, a states-by-commands table per aggregate, Given/When/Then scenarios, the completeness check, the boundary check, then the JSON. Also when one model becomes several systems: public events and commands, and a coordinating document checked across them. Use when designing or changing a domain, running an event-modelling workshop, writing or reviewing an EventModel document, slices, scenarios or swimlanes, or splitting a model into systems. Architecture rules are in cqrs-patterns; generating and running code is in pocketcqrs-domain and dotnetcqrs-domain."
+description: "Event Modeling as a method, done with the user, ending in an EventModel document (eventmodelschema 6.4.1) that pocketcqrs or dotnetcqrs generates and verifies: brainstorm the events, plot them as a story, storyboard the screens, find the commands and views, swimlanes, a states-by-commands table per aggregate, Given/When/Then scenarios, the completeness check, the boundary check, then the JSON. Also when one model becomes several systems: public events and commands, and a coordinating document checked across them. Use when designing or changing a domain, running an event-modelling workshop, writing or reviewing an EventModel document, slices, scenarios or swimlanes, or splitting a model into systems. Architecture rules are in cqrs-patterns; generating and running code is in pocketcqrs-domain and dotnetcqrs-domain."
 ---
 
 # Event Modeling, with the user
@@ -92,7 +92,10 @@ nor an ingress (6.1.0: another system sends its public command) needs pocketcqrs
 pocketcqrs v0.32.0 or dotnetcqrs 0.51.0; older releases refuse the document. A message names its sender by the
 sender's document id, and a sender publishes from its own document alone, from pocketcqrs v0.33.0 and dotnetcqrs
 0.52.0 (coordinating document 0.3.1). 6.4.0 (an outcome's `set` copies a field of the state or the command,
-`{"state": "label"}`, `{"command": "carrier"}`) needs dotnetcqrs 0.55.0, or pocketcqrs's main until its next release.
+`{"state": "label"}`, `{"command": "carrier"}`) needs dotnetcqrs 0.55.0 or pocketcqrs v0.38.0; 6.4.1 changes no shape
+(a scenario's field named `null` means unset). From pocketcqrs v0.38.0 verify fails a scenario whose event data the
+generated code does not write, and puts each view scenario's given event on its own stream, so a read model whose rows
+are not one per stream needs its `rowKeyField`.
 pocketcqrs from v0.22.0 checks the document against the schema before anything else, as dotnetcqrs
 does, and names each problem's place. With an older pocketcqrs, validate first from an
 eventmodelschema checkout's `schema/` folder:

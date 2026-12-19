@@ -38,9 +38,11 @@ naming each thing, rather than generated without it. Runtime workflow after gene
 - **Personal fields** (`pii`): the Go target (`--lang go`) encrypts them; the JS target refuses them.
 - **Not carried into code**: screens, actor lanes, chapters, slice status. Hotspots go to the domain
   document.
-- **Every scenario is run** against the generated code. The event types are the assertion; the
-  example data is compared too, and a difference is reported as a note, not a failure ("would append
-  X, but the example data differs"). An `error` scenario passes only on its own message. A command
+- **Every scenario is run** against the generated code. The event types are the assertion, and from
+  v0.38.0 the example data too: each field a `then` event names must be what the code wrote, a field named
+  `null` must be unset, and a field not named is not compared (before, a difference was only a note,
+  "would append X, but the example data differs"). A view scenario's given events are each on their own
+  stream (v0.38.0), so a read model whose rows are not one per stream fails without its `rowKeyField`. An `error` scenario passes only on its own message. A command
   scenario runs the command's authorization first, over views built from its given events. A `stateChange`
   scenario whose `then.events` is empty (6.2.0, v0.32.0, dotnetcqrs 0.51.0) passes, as "accepted, nothing
   recorded", only when the command is accepted and records nothing. An
