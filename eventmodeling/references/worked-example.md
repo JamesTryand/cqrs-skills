@@ -108,8 +108,9 @@ Every field traced. Two findings, both fixed in the model with the user:
   copies the check-out event's fields into the command by name, and the check-out event has
   `checkedOutOn`. The bill now records `checkedOutOn`: its fields are named as the trigger names them.
 - **The room on check-out.** Guest Checked Out needs the room and the bill for the views and the
-  automation that follow. An outcome's `set` takes literal values only, so the command carries them
-  (the front-desk screen has them).
+  automation that follow. When this was written an outcome's `set` took literal values only, so the
+  command carries them (the front-desk screen has them). Since schema 6.4.0 the outcome could copy them
+  from the stream instead: `{"state": "room"}`.
 
 ## Boundary: the outside input
 

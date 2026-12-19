@@ -22,8 +22,10 @@ landing-pages references are to `lab/landing-pages` (`model/`) and the notebook'
   named differently on the command (`closedOn` against the event's `checkedOutOn`) arrived empty. Name
   the command's fields as the trigger names them, and put every fact it needs on the trigger.
   (`worked-example.md`, 2026-11-18.)
-- **An outcome's `set` takes literal values only.** To put a value from the stream's state on a new
-  event, the command carries it. (The hotel example's check-out.)
+- **An outcome's `set` took literal values only, until schema 6.4.0.** A value the stream's state held
+  reached a new event only if the command carried it (the hotel example's check-out) or a hand-written hook
+  copied it (payments' first model, 2026-12-19). Since 6.4.0 `set` copies it: `{"state": "room"}`, or a
+  command field under another name, `{"command": "carrier"}`. Copies only; anything computed is still a rule.
 - **Personal fields and an outcome's `set` don't mix on pocketcqrs' Go target** (`UPSTREAM.md` L-008,
   filed with pocketcqrs, not fixed yet): a command with `pii` fields whose slice `set`s a field fails
   its scenario. Worked around in landing-pages: a freshly captured contact has no status, and the

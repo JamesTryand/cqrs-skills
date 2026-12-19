@@ -1,4 +1,4 @@
-# The method in the schema (eventmodelschema 6.3.0)
+# The method in the schema (eventmodelschema 6.4.0)
 
 ## Concept to schema
 
@@ -32,9 +32,10 @@
 - **The event that starts a stream** has a field with `idAttribute: true`. A command whose event
   starts a stream is refused with "<aggregate> already exists" if the stream exists; any other
   command is refused with "<aggregate> does not exist" if it doesn't. Both are generated.
-- **A status** is a field on the events, given its value by the slice's `outcomes` (`set`, literal
-  values only), and checked by `refuseWhen` (`{"state": "status", "equals": "CheckedOut"}`). A
-  command can't copy a value from state onto an event with `set`: the command carries it.
+- **A status** is a field on the events, given its value by the slice's `outcomes` (`set`), and
+  checked by `refuseWhen` (`{"state": "status", "equals": "CheckedOut"}`). A `set` value is a literal,
+  or (6.4.0) a copy: `{"state": "room"}` the stream's value as folded before the command,
+  `{"command": "carrier"}` a command field under the event's own name for it.
 - **One stream, many rows**: `rowKeyField` names the field (on every event the view is built from or
   removed by) that picks the row, in place of the stream (3.14.0).
 - **A row that goes away**: `removedByEventIds`, and the event must be in `builtFromEventIds` too

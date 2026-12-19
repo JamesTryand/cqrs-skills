@@ -105,6 +105,9 @@ host").
 - **`selfAccess {subjectField, param}` and scope `grantsAccess`** (schema 3.8.0).
   - Holders of `requiredRole` see every row. Anyone else sees only their own rows, plus
     the rows a granting scope admits for them.
+- **An outcome's `set` copy** (schema 6.4.0, 0.55.0): `{"state": name}` or `{"command": name}` puts
+  that field on the event. Refused for a field that does not exist, of another type (a `number` is not
+  a `decimal`), or personal data at either end.
 - **`public: true`** (schema 6.3.0, 0.54.0): anyone reads every row; the generated query and
   live routes are `AllowAnonymous()`, so the host's `RequireAuthorization()` does not close them.
   Refused with `requiredRole`, `selfAccess` (by the schema) or a `pii` field (by the mapper).

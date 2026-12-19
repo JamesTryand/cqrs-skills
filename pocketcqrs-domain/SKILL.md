@@ -164,7 +164,8 @@ Each of these produced a real defect in this project.
 - **`schema verify` checks event types, not their data.** A scenario whose event has the right type but a wrong
   field passes, with "would append X — but the example data differs: ..." under its ✓ (v0.29.0, by design). Two
   real defects passed that way: an automation copying its trigger's `status` into the event it started, and events
-  missing fields the command never carried (the generated decider copies only what the command names). Treat any
+  missing fields the command never carried (the generated decider copies only what the command names, and, from
+  schema 6.4.0, what an outcome's `set` copies from the state or the command). Treat any
   "example data differs" line as a failure: grep for it in your build. And an automation copies every same-named
   trigger field into its command, `status` too: give the automation slice an `outcomes` entry that sets its event's
   `status`.
