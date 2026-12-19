@@ -196,18 +196,19 @@ The domain model is a directed graph. Messages cross its boundary in **three sha
       1. **Our systems tell each other things only by events.**
       2. **A message from outside comes in through a doorway.** The doorway checks the message is genuine and new,
          and turns it into a command for the context that owns that fact. It decides nothing else, and keeps only
-         what it needs to check messages and translate outside ids to ours. A doorway may serve several owners (a
-         payment notification goes to commerce, a buyer's changed address to personal data): that is not a crossing.
+         what it needs to check messages and translate outside ids to ours. A doorway serves one owner: one that passes
+         outside messages to two of our contexts commands both, so it is a context of its own, with its own store,
+         and reaches the others by events (the designer, 2026-12-19).
          A clock is a doorway too: it sends one command ("today is this day") and the owner decides what is due.
       3. **A call out to the outside world is made by the owner.** It records its decision as an event; its own
          ext-caller makes the call from that event; the answer comes back to the same owner as a command.
 
       A small program beside a context (a receiver, a period check, an intake, a maker) is one of these shapes, or a
       projection writer that follows one context's live views. One that decides from a context's views (which
-      command to send, who is due), makes a call out that belongs to the owner, or reads or waits on two of our
-      contexts is **wrong-shaped**: move the decision into the owner's decider and the call into the owner's
+      command to send, who is due), makes a call out that belongs to the owner, or reads, commands or waits on two
+      of our contexts is **wrong-shaped**: move the decision into the owner's decider and the call into the owner's
       ext-caller. Re-classing it is not a fix.
-    - **Plain HTTP that is fine:** a doorway's commands to the owners, and HTTP used as a messaging transport (a
+    - **Plain HTTP that is fine:** a doorway's commands to its owner, and HTTP used as a messaging transport (a
       websocket, a callback); REST exposed for outside systems that are not message-driven. A context calling out and
       waiting for the answer does it in its ext-caller. One of our contexts posting to another to have it act moves
       onto the carrier as an event the other subscribes to.
