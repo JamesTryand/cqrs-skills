@@ -68,6 +68,17 @@ The domain model is a directed graph. Messages cross its boundary in **three sha
   model parts. Surface tooling's own description holds the sources (schedule, webhook adapter,
   signature check, host, secrets) and names the model's messages by id, never the reverse.
 
+## The shape, before any code
+
+- **A slice is one command or one view.** A step that needs more is two slices.
+- **A workflow across systems is written as a flow first**, in the systems document (`eventmodeling`
+  `references/systems.md`): each hop a link, a step inside one model, or an outside crossing. A hop that is none of
+  these is a gap to model, never code to write around it.
+- **Every field says where it comes from**: a command's from the screen, the trigger event or the clock; an event's
+  from its command or its stream's state; a view's from events.
+- **Ids are opaque** (rule 12): a fact travels in its own field and is never read back out of an id.
+- **When a step does not fit, re-slice first.** A hand-written hook is the last resort, and named as one.
+
 ## The rules
 
 1. **Deciders are pure.** Decide and evolve see only the command and their own stream's
@@ -157,6 +168,10 @@ The domain model is a directed graph. Messages cross its boundary in **three sha
     - **An event is a historical fact, in third normal form.** One fact, atomic values,
       relationships as ids. A value as it entered the system is a fact of that event, not a
       copy: "the price as it was when bought" belongs on the purchase event.
+    - **Ids are opaque.** An id names a thing; it is never parsed for another fact. If a
+      receiver needs the site, the buyer or the processor's customer, the event carries each
+      in its own field. An id made by joining parts (`site:subject:offering`) may stay as a
+      name, but nothing reads the parts back out of it.
     - **Another domain's values arrive as that domain's events.** When the price changes, the
       price's owner publishes the change and every system that needs it is told; each keeps
       its own copy from the events it has seen. It never queries the other domain ad hoc to

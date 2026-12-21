@@ -147,5 +147,26 @@ views may hold at once, as long as they do not contradict each other.
   connected). With nothing named, the whole installation. A stale view (one naming an older release of a system
   another view reads newer) is checked against the newer document and ratified with a note when its links hold.
 
+## Every program in a view, each workflow a flow
+
+A view governs only what is written in it. A link the checker never sees is a crossing nobody checks.
+
+- **Every program that decides something or keeps a store is a system in some view**: by its released document, or
+  a placeholder until its model is written. A helper with no store that reads and commands only one system is that
+  system's own part (`cqrs-patterns` rule 14), and is not a separate system. A program that reads another system's
+  views, or sends it commands and waits, is not in any view, whatever its contract file says: give it a model, or
+  make it the one system's helper. Don't invent events to make a program fit a view; list it as a gap.
+- **Write each workflow as a flow before its code.** List its hops. Each is a link in a view, a step inside one
+  model, or a crossing with an outside system (an input, an output or a call). A hop that is none of these is a gap:
+  write it down, and don't build around it. A step done by hand is an operator's command from a screen in some
+  system's model, never a person in the flow. A flow stops where its next hop is not a link yet, and its description
+  says so.
+- **Keep a view at the running releases.** When a system is released, bump the view's tag for it, generate before and
+  after, and compare. Read the checker's `NOTE [expects]` lines: each is a receiver's `expects`, in the receiver's
+  own document, brought up at that system's next release. A repository that keeps a copy of a view to generate from
+  says which release it copied, and is refreshed with it.
+- **Check that the check can fail.** Plant a broken flow (two links that do not join) once and see it refused before
+  you rely on a pass.
+
 The worked example is eventmodelschema `schema/examples/links/` (two systems, each in its own repository, and one
 connecting document; `npm run test:links`) and `schema/examples/reach/` (six systems in two views).

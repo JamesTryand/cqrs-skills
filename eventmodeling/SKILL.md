@@ -29,9 +29,9 @@ user's words.
 | 6. Swimlanes | propose who owns which events (teams or systems: Conway's law) | the timeline grouped by lane |
 | 6b. State machines | for **every** aggregate, a states-by-commands table, every pair filled | the table and its four checks |
 | 7. Scenarios | one Given/When/Then per rule, refusals included; ask three times "is there a rule we haven't covered?" | scenarios in prose |
-| Completeness | trace every field to where it comes from and where it goes; each event field is one fact (no packed values), and a value from another domain arrives by that domain's event, never a query, and the consumer builds its own view from it as early as the first event that could matter (`cqrs-patterns` rules 12 and 14); a read model or screen field sourced from another system's view is a gap | the gaps; each unknown becomes a hotspot |
+| Completeness | trace every field to where it comes from and where it goes; each event field is one fact (no packed values; ids are opaque, never parsed for another fact), and a value from another domain arrives by that domain's event, never a query, and the consumer builds its own view from it as early as the first event that could matter (`cqrs-patterns` rules 12 and 14); a read model or screen field sourced from another system's view is a gap | the gaps; each unknown becomes a hotspot |
 | Boundary | apply the boundary test to everything that enters or leaves | which messages cross, with no sources |
-| Systems | if lanes are really separate systems, split the model (`references/systems.md`) | the systems and the links between them |
+| Systems | if lanes are really separate systems, split the model; every program that decides or keeps a store goes in a view, and each workflow across systems is written as a flow before its code (`references/systems.md`, "Every program in a view") | the systems, the links between them, and each workflow's hops that are not links yet |
 | JSON | write the document; run the checks below | the generator's report, read out |
 | Review | the checklist in `references/method.md` | anything flagged |
 
