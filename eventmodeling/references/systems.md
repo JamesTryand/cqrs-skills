@@ -147,6 +147,9 @@ views may hold at once, as long as they do not contradict each other.
   connected). With nothing named, the whole installation. A stale view (one naming an older release of a system
   another view reads newer) is checked against the newer document and ratified with a note when its links hold.
 
+The worked example is eventmodelschema `schema/examples/links/` (two systems, each in its own repository, and one
+connecting document; `npm run test:links`) and `schema/examples/reach/` (six systems in two views).
+
 ## Every program in a view, each workflow a flow
 
 A view governs only what is written in it. A link the checker never sees is a crossing nobody checks.
@@ -167,6 +170,3 @@ A view governs only what is written in it. A link the checker never sees is a cr
   says which release it copied, and is refreshed with it.
 - **Check that the check can fail.** Plant a broken flow (two links that do not join) once and see it refused before
   you rely on a pass.
-
-The worked example is eventmodelschema `schema/examples/links/` (two systems, each in its own repository, and one
-connecting document; `npm run test:links`) and `schema/examples/reach/` (six systems in two views).
