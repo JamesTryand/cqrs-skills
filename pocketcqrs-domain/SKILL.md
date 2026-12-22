@@ -185,11 +185,14 @@ Each of these produced a real defect in this project.
   model names (`targetIdField`, v0.23.0 and eventmodelschema 5.0.0), and declares it with
   `//@target <field>`; the event must carry the value, or the reaction is dropped, said. Never
   a random or time-based id.
-- **A reaction that fails for any reason but a refusal is retried** (v0.40.0, as dotnetcqrs does).
-  Only the target's own verdict (`decider.IsRejection`: a refusal, "already exists" on a redelivery)
-  is logged and passed. A stream that fails to load or fold, a decide that reaches no verdict or a
-  failed append warns and stops the reactor, which retries the event whole next pass. A
-  `Dispatcher` of your own marks its refusals with `decider.RejectionError`.
+- **A reaction that fails for any reason but a refusal is retried** (v0.40.1; never pin v0.40.0,
+  whose decode check refused sealed personal data). Only the target's own verdict
+  (`decider.IsRejection`: a refusal, "already exists" on a redelivery) is logged and passed. A stream
+  that fails to load or fold, a decide that reaches no verdict or a failed append warns and stops the
+  reactor, which retries the event whole next pass. So does a target that cannot store personal data
+  for an erased subject, which no one can mend (open: hub QUESTIONS GM1). A JS decider that fails
+  (a TypeError) still counts as its refusal (GM2). A `Dispatcher` of your own marks its refusals
+  with `decider.RejectionError`.
 - **`//@trigger reactor`, not `react`.** And the function is `reactTo(event)`.
 - **A JS decider cannot take a name a Go decider already has.** The reload refuses it and says
   so. Under `--tutorial`, `task` and `order` are taken.
