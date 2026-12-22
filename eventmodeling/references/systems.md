@@ -163,10 +163,12 @@ A view governs only what is written in it. A link the checker never sees is a cr
   model, or a crossing with an outside system (an input, an output or a call). A hop that is none of these is a gap:
   write it down, and don't build around it. A step done by hand is an operator's command from a screen in some
   system's model, never a person in the flow. A flow stops where its next hop is not a link yet, and its description
-  says so.
-- **Keep a view at the running releases.** When a system is released, bump the view's tag for it, generate before and
-  after, and compare. Read the checker's `NOTE [expects]` lines: each is a receiver's `expects`, in the receiver's
-  own document, brought up at that system's next release. A repository that keeps a copy of a view to generate from
-  says which release it copied, and is refreshed with it.
+  says so. The checker sees only that each link starts where the last one ended; a step skipped between two links that
+  do join passes, so walk each hop yourself.
+- **Keep a view at the running releases.** When a system is released, bump the view's tag for it and run the checker.
+  A tag changes nothing generated (the generator reads a view's links, not its tags or flows), so there is nothing to
+  compare there. Read the checker's `NOTE [expects]` lines: each is a receiver's `expects`, in the receiver's own
+  document, brought up at that system's next release. A repository that keeps a copy of a view to generate from says
+  which release it copied, and is refreshed when the view's links change.
 - **Check that the check can fail.** Plant a broken flow (two links that do not join) once and see it refused before
   you rely on a pass.
