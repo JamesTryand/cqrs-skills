@@ -167,7 +167,8 @@ Each of these produced a real defect in this project.
   missing fields the command never carried (the generated decider copies only what the command names, and, from
   schema 6.4.0, what an outcome's `set` copies from the state or the command). From v0.38.0 such a
   line is a failure (a field named `null` must be unset; a field not named is not compared); on an older release,
-  grep for it in your build. And an automation copies every same-named
+  grep for it in your build. From v0.39.0 verify also warns for each event a command's declared outcomes never
+  name: the generated code never records it. And an automation copies every same-named
   trigger field into its command, `status` too: give the automation slice an `outcomes` entry that sets its event's
   `status`.
 - **A projection returning plain objects writes nothing, forever.** `project()` must return

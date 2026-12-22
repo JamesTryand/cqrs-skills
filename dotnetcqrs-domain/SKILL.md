@@ -241,6 +241,11 @@ JetStream, `JamesTryand.DotnetCqrs.Edges.Nats`:
   version changes.
 - **Connection:** `EdgesNatsConnection.Open(url, user, password, name)` keeps trying while the carrier is down, so
   the host starts and serves anyway. Wire both only on a writer (`!isReader`), and only when configured.
+- **Ordering and joined ids** (0.56.0, coordinating document 0.4.0): the message carries the sender's `sequence`; an
+  edge's `derived` maps it or the joined target id into a command field (`EdgeIn.Derived`, `TargetFields`). A message
+  lacking the sequence its edge derives is dead-lettered (`eventmodeling` `references/systems.md`).
+- **Verify** from 0.56.0 compares each field a command scenario's `then` event names (`null`: unset) and puts each view
+  scenario's given event on its own stream, as pocketcqrs v0.38.0 does.
 - Wire-compatible with pocketcqrs-extensions' federation: a pocketcqrs and a dotnetcqrs system share an edge either
   way. Tests and kill tests run with `DOTNETCQRS_NATS_SERVER` set to a `nats-server` binary.
 

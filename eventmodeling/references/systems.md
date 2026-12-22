@@ -2,7 +2,7 @@
 
 When step 6's lanes turn out to be separate systems (separate owners, deploys or stores), each system
 gets its own EventModel document, and a **coordinating document** says how they work together. Its
-schema is eventmodelschema's `architecture.schema.json` (0.1.0, with EventModel 4.2.0).
+schema is eventmodelschema's `architecture.schema.json` (0.1.0, with EventModel 4.2.0; 0.4.0 since 6.4.2).
 
 Signs the lanes are separate systems: a different team changes them on a different schedule; they
 need different stores or hosting (personal data apart from the rest, say); one could be replaced
@@ -14,8 +14,9 @@ without the other noticing. If none of these hold, keep one document with lanes.
   yet, which lists what it `publishes` and `accepts`.
 - **edges**:
   - **internal**: an event of one system, at a version, becomes a command of another. It names the
-    command's target id (`targetId`, a field of the event) and maps the command's fields from the
-    event's (`fields`).
+    command's target id (`targetId`, a field of the event, or several joined, 0.4.0) and maps the
+    command's fields from the event's (`fields`), or from the target id or the sender's stream position
+    (`derived`, 0.4.0).
   - **external**: a message crossing the edge of the whole, in one of the three shapes: `input`
     (to a command), `output` (from an event), `call` (from an event, `answers` naming the commands
     the answer and the give-up come back as).
@@ -102,11 +103,23 @@ nothing on the wire; changing a document's `id` does, so treat a document id as 
 `schema import <doc> --lang go --out domain --architecture <coordinating doc> --system <id>` (dotnetcqrs:
 `generate ... --architecture ... --system ...`) writes the system's edge tables: the edges into it
 (`EdgesIn`) and the events it publishes (`EdgesOut`). A failing example, an edge's event or command that is
-not public, a target id of several fields, or a personal field on an edge refuses the run. A system linked in
+not public, or a personal field on an edge refuses the run (a target id of several fields too, before pocketcqrs
+v0.39.0 and dotnetcqrs 0.56.0). A system linked in
 several connecting documents (pocketcqrs v0.34.0, dotnetcqrs 0.53.0) gives `--architecture` once per document,
 and `--system` once for all, once per document, or not at all (each document's system is the one that is this
 document, by its release id or path); its edges come from all of them, and two documents giving one edge id
 different ends or translations are refused.
+
+**Ordering and joined ids** (coordinating document 0.4.0, eventmodelschema 6.4.2; pocketcqrs v0.39.0, dotnetcqrs
+0.56.0; pocketcqrs-extensions' federation from its release after v0.11.0). A link's message carries the sender's stream position, `sequence`, and an
+edge's `derived` sets a command field from it (`"statement": "sequence"`) or from the target id
+(`"usageId": "targetId"`). `targetId` may list several fields: each part has `%` written `%25` and `:` written
+`%3A`, and the parts are joined with `:`; a missing or empty part means no target, and the message is dropped. Use
+the sequence when a sender states a value again and again (a plan's use this month): the receiving stream keeps the
+highest sequence it took, and refuses an older one by name, so a late or repeated statement changes nothing and the
+carrier treats the refusal as done. A message lacking the sequence its edge derives is a dead letter, never applied
+with a made-up number. An example may give `"sequence"` beside `given`. Older releases refuse `derived` and a target
+of several fields.
 
 **Carrying it** is the host's and surface tooling's, never the model's: pocketcqrs-extensions' (v0.5.0 on)
 federation takes the tables (`PublisherConfig.Edges`, `IngestConfig.Edges`) over NATS JetStream, one user per
