@@ -117,7 +117,8 @@ edge's `derived` sets a command field from it (`"statement": "sequence"`) or fro
 `%3A`, and the parts are joined with `:`; a missing or empty part means no target, and the message is dropped. Use
 the sequence when a sender states a value again and again (a plan's use this month): the receiving stream keeps the
 highest sequence it took, and refuses an older one by name, so a late or repeated statement changes nothing and the
-carrier treats the refusal as done. A message lacking the sequence its edge derives is a dead letter, never applied
+carrier treats the refusal as done. This holds only while one sender stream states each target: positions in two
+streams are not comparable. A message lacking the sequence its edge derives is a dead letter, never applied
 with a made-up number. An example may give `"sequence"` beside `given`. Older releases refuse `derived` and a target
 of several fields.
 
