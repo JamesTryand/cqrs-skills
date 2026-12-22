@@ -185,12 +185,15 @@ Each of these produced a real defect in this project.
   model names (`targetIdField`, v0.23.0 and eventmodelschema 5.0.0), and declares it with
   `//@target <field>`; the event must carry the value, or the reaction is dropped, said. Never
   a random or time-based id.
-- **A reaction that fails for any reason but a refusal is retried** (v0.40.1; never pin v0.40.0,
+- **A reaction that fails for any reason but a refusal is retried** (v0.41.0; never pin v0.40.0,
   whose decode check refused sealed personal data). Only the target's own verdict
-  (`decider.IsRejection`: a refusal, "already exists" on a redelivery) is logged and passed. A stream
-  that fails to load or fold, a decide that reaches no verdict or a failed append warns and stops the
-  reactor, which retries the event whole next pass. So does a target that cannot store personal data
-  for an erased subject, which no one can mend (open: hub QUESTIONS GM1). A JS decider that fails
+  (`decider.IsRejection`: a refusal, "already exists" on a redelivery, "does not exist") is logged and
+  passed. A stream that fails to load or fold, a decide that reaches no verdict or a failed append warns
+  and is retried with growing gaps for an hour by default (`--cqrsReactionRetryFor`), then kept as a dead
+  letter, said at WARN, and the reactor goes on; an erased subject is kept at once. A later reaction to a
+  stream with a dead letter (or with an earlier reaction still being retried) waits behind it; replay
+  them in order from the running server (the dashboard, or the admin API's retry, all by event position):
+  the `deadletter` command, run outside the server, leaves a reactor's letter as it was. A JS decider that fails
   (a TypeError) still counts as its refusal (GM2). A `Dispatcher` of your own marks its refusals
   with `decider.RejectionError`.
 - **`//@trigger reactor`, not `react`.** And the function is `reactTo(event)`.
