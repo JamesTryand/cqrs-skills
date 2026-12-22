@@ -157,8 +157,9 @@ A view governs only what is written in it. A link the checker never sees is a cr
 - **Every program that decides something or keeps a store is a system in some view**: by its released document, or
   a placeholder until its model is written. A helper with no store that reads and commands only one system is that
   system's own part (`cqrs-patterns` rule 14), and is not a separate system. A program that reads another system's
-  views, or sends it commands and waits, is not in any view, whatever its contract file says: give it a model, or
-  make it the one system's helper. Don't invent events to make a program fit a view; list it as a gap.
+  views, or sends it commands and waits, has no link in any view for that, whatever its contract file says: place it
+  as a bare placeholder so the view lists it, then give it a model or make it the one system's helper. Don't invent
+  events to make a program fit a view; list each such crossing as a gap.
 - **Write each workflow as a flow before its code.** List its hops. Each is a link in a view, a step inside one
   model, or a crossing with an outside system (an input, an output or a call). A hop that is none of these is a gap:
   write it down, and don't build around it. A step done by hand is an operator's command from a screen in some
