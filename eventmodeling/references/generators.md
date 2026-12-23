@@ -38,6 +38,10 @@ naming each thing, rather than generated without it. Runtime workflow after gene
 - **Personal fields** (`pii`): the Go target (`--lang go`) encrypts them; the JS target refuses them.
 - **Not carried into code**: screens, actor lanes, chapters, slice status. Hotspots go to the domain
   document.
+- **An open question** (schema 6.5.0; in both generators' main branches, not in a release yet) leaves out each
+  automation it starts, even one that other events start too, and its place in each read model; the report names both,
+  and everything else is generated and verified. An answered question still waited for is an error. `verify --release`
+  fails while one is open: an unfinished flow is stopped there, never by a refusal in running code.
 - **Every scenario is run** against the generated code. The event types are the assertion, and from
   v0.38.0 the example data too: each field a `then` event names must be what the code wrote, a field named
   `null` must be unset, and a field not named is not compared (before, a difference was only a note,

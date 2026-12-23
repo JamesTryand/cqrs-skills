@@ -164,6 +164,12 @@ views may hold at once, as long as they do not contradict each other.
 The worked example is eventmodelschema `schema/examples/links/` (two systems, each in its own repository, and one
 connecting document; `npm run test:links`) and `schema/examples/reach/` (six systems in two views).
 
+## Notes on systems, links and flows
+
+From coordinating document 0.5.0 a view has `hotspots` too, each on a system, an edge or a flow, with the same
+`settles` and `decided`. It has no questions: a placeholder system already stands for messages that are known in a
+system not written yet. When the messages themselves are not known, the question goes in the model that waits for them.
+
 ## Every program in a view, each workflow a flow
 
 A view governs only what is written in it. A link the checker never sees is a crossing nobody checks.

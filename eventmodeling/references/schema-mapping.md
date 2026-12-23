@@ -22,7 +22,9 @@
 | chapters | `chapters`, a slice's `chapterId` | |
 | Given/When/Then | a slice's `scenarios`: `stateChange`, `error`, `stateView` | one command or one view each |
 | accepted, nothing recorded | a `stateChange` scenario with `then: {"events": []}` (6.2.0) | the scenario of an outcome with no events; passes only when the command is accepted and records nothing. A refusal stays an `error` scenario |
-| unknown | `hotspots.<id>`: `note`, `target` (an element, a slice, or an ordering of two slices) | |
+| a message not worked out yet | `questions.<id>`: `name`, `note`, `after` (the events it follows) (6.5.0) | its id stands for an event in an automation's `triggerEventIds` or a read model's `builtFromEventIds`, never in a command's events. Answered: `replacedBy` names the events, and nothing names the question any more |
+| any other unknown | `hotspots.<id>`: `note`, `target` (an element, a slice, an ordering of two slices; 6.5.0: a field, a scenario, a refusal, an expected event) | free text; no tool acts on what it says |
+| a decision | a hotspot with `resolved: true`, `settles` (kinds of finding) and `decided` (the date) (6.5.0) | a different finding about the same part is still reported |
 | board state | a slice's `status` | not carried into code |
 | part of a system's contract | `public: {"version": n}` on an event or command (4.2.0); on an event, `fields` lists what it publishes (6.2.0) | see `systems.md` |
 | what this system relies on from others | `expects.<their document id>`: `writtenAgainst` (their release tag), `events` (each with its version and only the fields used) (6.2.0) | generates nothing; see `systems.md` |

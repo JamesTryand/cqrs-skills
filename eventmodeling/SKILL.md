@@ -40,7 +40,12 @@ are in `references/patterns.md`.
 
 ## Rules for the session
 
-- **Never invent a rule.** A missing answer is a hotspot in the document, shown to the user.
+- **Never invent a rule.** A missing answer is written in the document and shown to the user: a **question** when it is
+  a message not worked out yet (it holds a place in the flow until events replace it), a **hotspot** (a note) for
+  anything else.
+- **Write each decision down where it was made.** A finding the user says is on purpose becomes a resolved hotspot on
+  that part, with `settles` (the kind of finding) and `decided` (the date), so it isn't asked again, and can be asked
+  again on purpose.
 - **Show the timeline before any JSON**, and correct it in plain language.
 - **Stop and ask before anything outside the document**: a schema or generator change, or any
   repository the user didn't name.

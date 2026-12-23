@@ -86,7 +86,12 @@ times: "is there any rule we didn't cover?" (Nebulit).
 
 "Every field accounted for" (Dymitruk): trace each field on each screen, command, event and view to
 an origin and a destination. A field with no origin is a missing command or event; one with no
-destination may be unneeded. Unknowns become hotspots, shown to the user, never guessed.
+destination may be unneeded. Unknowns are shown to the user, never guessed: a message not worked out yet becomes a
+question, anything else a hotspot (`schema-mapping.md`).
+
+**A question is not a hotspot.** "What tells us the shop can be paid?" is a message: write it as a question after "Shop
+Opened", and write the steps that follow it now, started by it. They are left out of the generated code and named until
+events take its place. "How long may a name be?" is a note on a field: nothing waits for it.
 
 ## The boundary check
 
@@ -106,7 +111,7 @@ stay with the person:
 - Is any rule enforced by reading a view? Move it into the stream that owns it.
 - Does any automation need a fact that isn't on its trigger event?
 - Is any message's source in the model?
-- Does every hotspot have an owner who will answer it?
+- Does every question and open hotspot have an owner who will answer it?
 
 ## Nebulit's rules worth leaning on
 
