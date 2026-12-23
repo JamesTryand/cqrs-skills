@@ -23,6 +23,20 @@ Only facts that change the system's state count. Name each as a past-tense busin
 user's words: "Guest Checked Out", not "CheckoutProcessed" or "UpdateRoom". Model facts, not ideas
 (Nebulit). Propose a list; the user corrects and adds.
 
+**Names** (the user, 2026-12-23). Once there are hundreds of messages, the name is how one is found.
+
+- **An event is its noun, then what happened to it**: `purchase-granted`, `page-removed-from-portfolio`. Past tense.
+  The present is right only for a condition that starts to hold: `offering-on-sale`.
+- **A command is an order, then its noun**: `grant-purchase`. It hasn't happened yet. The word order alone tells the
+  two apart.
+- **Say the act.** `record-…` says only that something was written down: a person or an automation of this system
+  does something (`change-vat-rate`, `place-holding`). Keep `record` for a fact told from outside.
+- **Don't type the system's name into an id.** The document's `id` already says whose it is, and every message carries
+  its sender beside the event's name.
+- **One name, one meaning.** If two systems use one name for different facts, rename the newer. If several say the same
+  thing with the same fields, that is a shared interface: keep the name and the fields the same in all of them.
+- **A recorded event is not renamed.** The rule is for new names, and for a model being redrawn.
+
 ## Step 2: the plot
 
 Arrange the events into a plausible story, left to right in time. Show it as a text timeline:
@@ -104,7 +118,7 @@ Checks a generator can make go into that generator's own document check (the use
 stay with the person:
 
 - Does every command have a reason, and every view a question?
-- Is every event a business fact, in the user's words?
+- Is every event a business fact, in the user's words, named as step 1 says?
 - **Left chair** (one command, many events), **right chair** (one view fed by very many events),
   **bed** (one screen, many commands), **shelf** (a slice with no scenarios): Nebulit's
   anti-patterns, to look at, not forbid.
