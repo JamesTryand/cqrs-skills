@@ -181,16 +181,17 @@ host").
   again), refusals are problem bodies with `reason` (`does-not-exist`, `already-exists`) beside the
   verbatim `detail`, a 200 is `{"events":[...]}`, and a generated writer needs
   `Authorization: Bearer <service token>` (`--issue-token`). Decide on `reason`, never on words.
-- **A reaction that keeps failing is kept as a dead letter** (0.57.0). A failure that is not the
+- **A reaction that keeps failing is kept as a dead letter** (0.57.0; use 0.58.0 or later, before which a
+  later reaction could overtake an earlier one). A failure that is not the
   target's refusal is retried with growing gaps (1 s doubling to 5 min) for an hour by default, then kept
-  as a dead letter at WARN, and the reactor goes on; an erased subject is kept at once. "Does not exist"
-  stays a refusal, logged and passed. A later reaction in the same host to a stream with a dead letter (or
-  with an earlier reaction still being retried) is kept behind it, so replay in event order. A generated
+  as a dead letter at WARN; an erased subject is kept at once. The reactor goes on from the first failure. "Does not exist"
+  stays a refusal, logged and passed. Reactions to one stream run in the order of
+  their events, and only later reactions to that stream wait behind a retry or a dead letter, so replay in
+  event order. The retry is kept in the event store, across a restart, and shown only in the log. A generated
   writer replays over HTTP (`POST /api/cqrs/deadletters/{id}/retry`, `.../retry` for all), open only to
   a service token with the role `cqrs-operator`; `--retry-dead-letter <id|all>` calls it with
-  `DOTNETCQRS_OPERATOR_TOKEN`, `--dead-letters` lists and `--dismiss-dead-letter` dismisses. A reaction
-  is held only once the earlier one has failed (not in the pass both arrive, nor after a restart), and
-  holds are per event store. A consumer of your own takes part through `ReactionHolds` and `ISetsAside`.
+  `DOTNETCQRS_OPERATOR_TOKEN`, `--dead-letters` lists and `--dismiss-dead-letter` dismisses. Holds are
+  per event store, and a failure that can name no stream holds nothing. A consumer of your own takes part through `ReactionHolds` and `ISetsAside`.
 - **`RunOnceAsync`/`RunExclusivelyAsync` are for tests and offline tools only.** Never use
   them on a live request path.
 - **Other nodes' commits:** on Postgres every append sends `pg_notify` and the store `LISTEN`s, so a
