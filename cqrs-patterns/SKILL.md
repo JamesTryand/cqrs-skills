@@ -259,7 +259,10 @@ The domain model is a directed graph. Messages cross its boundary in **three sha
       link check fails until it is. Fakes remain only for outside systems behind an ext-caller. A doorway is
       tested by giving it outside messages and asserting the commands it sends; a clock job, by the one command it
       sends. A helper whose tests need a context's views faked is a sign it is wrong-shaped. Smoke tests across
-      the running whole are still worth having: they check the wiring, never the logic.
+      the running whole are still worth having: a few paths that check the wiring, never the logic.
+      A small change runs only the scenarios and tests of what it affects, never a full suite or a running
+      application; a link is tested in code only (the sender's event, through the link, into the receiver's
+      command, in one process). The full run, smoke tests included, is once per release (the designer, 2026-12-23).
     - **The test:** does program A, to decide, show or act, send an HTTP request to a read route of program B
       (or open B's database, volume or log)? (A projection writer following its own context's live views is not
       deciding.) Then A must subscribe to B's events and keep its own view. A
