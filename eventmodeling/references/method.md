@@ -35,6 +35,9 @@ user's words: "Guest Checked Out", not "CheckoutProcessed" or "UpdateRoom". Mode
   its sender beside the event's name.
 - **One name, one meaning.** If two systems use one name for different facts, rename the newer. If several say the same
   thing with the same fields, that is a shared interface: keep the name and the fields the same in all of them.
+- **A full name starts with whoever defined the meaning, not whoever sent it**: the interface for a message of an
+  interface, the system for its own. It is for catalogues and is worked out, never typed. (The schema cannot yet say
+  which interface a message belongs to.)
 - **A recorded event is not renamed.** The rule is for new names, and for a model being redrawn.
 
 ## Step 2: the plot
