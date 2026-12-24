@@ -38,6 +38,9 @@
   checked by `refuseWhen` (`{"state": "status", "equals": "CheckedOut"}`). A `set` value is a literal,
   or (6.4.0) a copy: `{"state": "room"}` the stream's value as folded before the command,
   `{"command": "carrier"}` a command field under the event's own name for it.
+- **A name and its web address**: the name is free, the slug must be usable in an address. Each command that takes the
+  slug refuses it otherwise: `{"command": "slug", "is": "notWebName"}` (6.5.0; 1 to 63 of `a`-`z`, `0`-`9`, `-`, no `-` first
+  or last; an unset value is neither `webName` nor `notWebName`). Refuse where a person types it, not in a later step.
 - **One stream, many rows**: `rowKeyField` names the field (on every event the view is built from or
   removed by) that picks the row, in place of the stream (3.14.0).
 - **A row that goes away**: `removedByEventIds`, and the event must be in `builtFromEventIds` too
