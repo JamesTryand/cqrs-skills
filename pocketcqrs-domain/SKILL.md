@@ -269,6 +269,11 @@ One attempt, no retry: an uncaught failure dead-letters and the checkpoint advan
 call deadline is **per call, not per function** — two sequential slow calls exhaust the 5s
 function budget. Full detail in `docs/js-guide.md`.
 
+**In a Go program, never write the calling, retrying and giving up yourself.** `h.CallOut(name, retry, rules...)` from
+`Options.Serve` does all of it, and sends the answer to the program's own deciders. A rule gives a `Call` (any Go function:
+git, DNS, a program to run) and a `GiveUp`; you write only what is asked and how the answer is read. In pocketcqrs from the
+release after v0.42.0; before it, `extcaller` made web requests only.
+
 **Who calls, and when, is not in the model.** `extcaller`'s rules (which events, which third
 party, how the answer maps to a command) and any scheduler that sends a command are *sources*,
 configured by surface tooling, never in the EventModel document and never by changing the
