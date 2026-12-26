@@ -1,6 +1,6 @@
 ---
 name: eventmodeling
-description: "Event Modeling as a method, done with the user, ending in an EventModel document (eventmodelschema 6.4.2) that pocketcqrs or dotnetcqrs generates and verifies: brainstorm the events, plot them as a story, storyboard the screens, find the commands and views, swimlanes, a states-by-commands table per aggregate, Given/When/Then scenarios, the completeness check, the boundary check, then the JSON. Also when one model becomes several systems: public events and commands, and a coordinating document checked across them. Use when designing or changing a domain, running an event-modelling workshop, writing or reviewing an EventModel document, slices, scenarios or swimlanes, or splitting a model into systems. Architecture rules are in cqrs-patterns; generating and running code is in pocketcqrs-domain and dotnetcqrs-domain."
+description: "Event Modeling as a method, done with the user, ending in an EventModel document (eventmodelschema 6.5.0) that pocketcqrs or dotnetcqrs generates and verifies: brainstorm the events, plot them as a story, storyboard the screens, find the commands and views, swimlanes, a states-by-commands table per aggregate, Given/When/Then scenarios, the completeness check, the boundary check, then the JSON. Also when one model becomes several systems: public events and commands, and a coordinating document checked across them. Use when designing or changing a domain, running an event-modelling workshop, writing or reviewing an EventModel document, slices, scenarios or swimlanes, or splitting a model into systems. Architecture rules are in cqrs-patterns; generating and running code is in pocketcqrs-domain and dotnetcqrs-domain."
 ---
 
 # Event Modeling, with the user
@@ -104,6 +104,9 @@ are not one per stream needs its `rowKeyField`; dotnetcqrs from 0.56.0 checks bo
 document only (0.4.0: a link carries the sender's `sequence`, `derived` maps it or the joined target id into a
 command field, and `targetId` may list several fields; `references/systems.md`), which needs pocketcqrs v0.39.0 or
 dotnetcqrs 0.56.0. pocketcqrs v0.39.0 also warns for an event a command's declared outcomes never name.
+6.5.0 (questions, notes that record a decision, `forEach`, `newId`, `is: webName`) needs pocketcqrs v0.43.0 or dotnetcqrs 0.59.0.
+Both also warn of two mistakes every scenario can pass with, when they read a document: a row that lands under another id for want of a
+`rowKeyField`, and an automation whose command only starts something another command may have started. Settle each before generating.
 pocketcqrs from v0.22.0 checks the document against the schema before anything else, as dotnetcqrs
 does, and names each problem's place. With an older pocketcqrs, validate first from an
 eventmodelschema checkout's `schema/` folder:

@@ -38,7 +38,7 @@ naming each thing, rather than generated without it. Runtime workflow after gene
 - **Personal fields** (`pii`): the Go target (`--lang go`) encrypts them; the JS target refuses them.
 - **Not carried into code**: screens, actor lanes, chapters, slice status. Hotspots go to the domain
   document.
-- **An open question** (schema 6.5.0; in both generators' main branches, not in a release yet) leaves out each
+- **An open question** (schema 6.5.0; pocketcqrs v0.43.0, dotnetcqrs 0.59.0) leaves out each
   automation it starts, even one that other events start too, and its place in each read model; the report names both,
   and everything else is generated and verified. An answered question still waited for is an error. `verify --release`
   fails while one is open: an unfinished flow is stopped there, never by a refusal in running code.
