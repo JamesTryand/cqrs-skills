@@ -211,7 +211,11 @@ is harmless), and an `OutboxWorker` beside the engine does it once due. Nothing 
 holds up the engine, a retry survives a restart, and work due on a date waits for that date.
 The retention reviews use it (`ErasureGovernor`): its worker must run beside the engine.
 External calls (ExtCaller) have their own outbox, `IExtCallOutbox`: the consumer records, and
-`consumer.Worker.RunAsync(ct)` must run beside the engine to make the calls.
+`consumer.Worker.RunAsync(ct)` must run beside the engine to make the calls. From 0.62.0 make one with
+`await ExtCallerConsumer.RegisterAsync(engine, config)`, before the host takes commands and with the old process stopped:
+a caller that has never run starts at the end of the log, one that has makes every call it owes. `Backfill = true` on a
+rule takes the past on purpose, refused where the caller has run or the rule has a start. Earlier releases called for
+every old event. A crash can repeat a call: send the outside a key to know it by.
 
 **Who calls, and when, is not in the model.** ExtCaller's configuration and any scheduler that
 sends a command are *sources*, configured by surface tooling, never in the EventModel document and

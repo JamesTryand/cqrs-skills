@@ -305,9 +305,9 @@ pocketcqrs' carrier tries it again, then keeps it for a person; dotnetcqrs' logs
   sent old, settled asks to the outside again.
 - **Prove it:** start the new version over the previous version's data, and look at what leaves.
 - **What happens if you do nothing:** a new automation reads the log from the beginning and acts on all of it, in both frameworks, unless its target refuses.
-  In pocketcqrs' `extcaller`, a rule on a caller that has never run starts at the end of the log; one added to a running caller, where that caller is.
-  `Backfill`, on a new caller, takes the past on purpose. **In dotnetcqrs a new call out calls for every old event:** set its checkpoint to the end
-  of the log before it first runs. A new publisher sends its whole history, so check what each receiver does with old messages.
+  A call out does not: in both frameworks (dotnetcqrs from 0.62.0), a rule on a caller that has never run starts at the end of the log; one added to a
+  running caller, where that caller is. `Backfill`, on a new caller, takes the past on purpose. A new publisher sends its whole history, so check what
+  each receiver does with old messages.
 - **Status:** as the frameworks work today.
 
 ## No pattern yet
