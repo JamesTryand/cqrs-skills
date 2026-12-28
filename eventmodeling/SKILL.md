@@ -36,7 +36,8 @@ user's words.
 | Review | the checklist in `references/method.md` | anything flagged |
 
 The detail of each step, with the questions to ask, is in `references/method.md`. The four patterns
-are in `references/patterns.md`.
+are in `references/patterns.md`. **From step 6b on, look each hard part up by its situation** (a unique name, a limit, a
+correction, a period that closes, a message that comes twice) in `cqrs-patterns`' `references/pattern-catalogue.md`.
 
 ## Rules for the session
 
@@ -69,8 +70,9 @@ are in `references/patterns.md`.
   and let the target decider refuse what doesn't hold.
 - **A decider can't read the clock.** "Today" arrives on the command, as a `yyyymmdd` integer a
   decider can compare; the stream stores the deadlines it compares against.
-- **No "succeed without an event".** A harmless repeat becomes a named refusal ("this guest has
-  already checked out") that the sender treats as done.
+- **A repeat nobody decided on.** Say what each repeat means. To a person it is a named refusal ("this guest has already checked
+  out"). From an automation or another system, where it is harmless, it is accepted with nothing recorded: an outcome with
+  `eventIds: []` that says why, and a scenario for it (6.2.0). If something waits for the answer, it gets an event.
 - **An untagged command or event.** pocketcqrs refuses it: give every command and event its
   `aggregate`.
 - **A scenario that can't fail.** A view scenario with only the caller's own rows proves nothing about

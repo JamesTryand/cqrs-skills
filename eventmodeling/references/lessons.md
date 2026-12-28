@@ -4,9 +4,10 @@ What real models taught, each with where it came from. Kept apart from the metho
 landing-pages references are to `lab/landing-pages` (`model/`) and the notebook's
 `project/landing-pages` (`STATE-MACHINES.md`, `UPSTREAM.md`).
 
-- **No "succeed without an event".** A harmless repeat (a second notification for the same payment, a
-  second check-out) is a named refusal the sender treats as done, never a silent success: otherwise
-  the log can't tell "done" from "ignored". (landing-pages `STATE-MACHINES.md`.)
+- **Every repeat has a stated answer.** To a person, a harmless repeat (a second check-out) is a named refusal. From an
+  automation or another system it may be accepted with nothing recorded (6.2.0: an outcome with `eventIds: []` and its
+  scenario), so a refusal keeps meaning "this should not have been sent". Until 6.2.0 only the refusal could be written.
+  (`cqrs-patterns` `references/pattern-catalogue.md`, 18.)
 - **Dates are whole numbers, `yyyymmdd`** (`20271204`), so "later than" is a comparison a decider can
   make. Generators report "integer becomes number"; that is expected. (`STATE-MACHINES.md`.)
 - **A decider can't read the clock, so "today" is on the command**, with any outside answer; the

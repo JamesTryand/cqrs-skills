@@ -90,7 +90,8 @@ Four checks (the hub's `statemachine_check.py` checks most of them):
 3. **Termination**: a terminal state refuses everything, by name.
 4. **Event grounding**: every event a cell names exists, and every event is produced somewhere.
 
-A cell that says "nothing happens" is a trap: make it a named refusal the sender treats as done.
+A cell that only says "nothing happens" is a trap. Say which it is: a named refusal, or accepted with nothing recorded and why
+(`cqrs-patterns` `references/pattern-catalogue.md`, 18). If something waits for the answer, it must be an event.
 
 ## Step 7: scenarios
 
@@ -109,6 +110,12 @@ question, anything else a hotspot (`schema-mapping.md`).
 **A question is not a hotspot.** "What tells us the shop can be paid?" is a message: write it as a question after "Shop
 Opened", and write the steps that follow it now, started by it. They are left out of the generated code and named until
 events take its place. "How long may a name be?" is a note on a field: nothing waits for it.
+
+## Look up the hard parts
+
+For each hard part (something scarce, a value that changes over time, a correction, a period that closes, a stream that never ends, a
+message that comes twice or early, a call that may fail), find its situation in `cqrs-patterns`' `references/pattern-catalogue.md`. Tell the user
+which pattern you propose and what it costs, and write its "Prove it" scenario. Finish with its closing questions.
 
 ## The boundary check
 

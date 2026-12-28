@@ -52,7 +52,7 @@ what lawful basis is a business and legal call for each system, made with whoeve
    decider already knows it from state.
 3. **The actor is not the subject.** "Flagged by X" about Y's entry is encrypted under Y's key. If an
    event needs both, it carries two ids.
-4. **Subject ids are opaque.** Never derive them from an email or name, never reuse them. A person who
+4. **Subject ids are opaque**, and so is every stream id: ids are stored as they are, never encrypted. Never derive them from an email or name, never reuse them. A person who
    is erased and comes back is a **new** subject with a new key.
 5. **One subject per partition.** The same person in two systems is two subjects. A system passes an
    erasure on as a *request*, which the receiving system's own retention check rules on.
@@ -145,10 +145,11 @@ what lawful basis is a business and legal call for each system, made with whoeve
   Any built-in default period is a placeholder until the business confirms it.
 - Who may **ask** for erasure (self, which roles), and who may **hold, approve or erase directly**.
 - How long erasable data is **kept at most** (storage limitation), and what erases it then. A
-  period is a source's job, outside the model: a scheduled job reads a read model as context and
-  sends the governed erasure, on its own role. The date arrives on the commands (`statusSince`),
+  period is a source's job, outside the model: a clock sends "today is this day", and the owner
+  decides from its own stream what is due (`cqrs-patterns` rules 11 and 14). The date arrives on the command,
   never from a decider's clock. The privacy notice states a period only once something enforces it.
-  Worked example: landing-pages `retention/` (30 days unconfirmed, 12 months otherwise).
+  An older example, landing-pages `retention/` (30 days unconfirmed, 12 months otherwise), has a job that
+  reads a view to find what is due: don't copy that part.
 - Whether supporting data (free-text descriptions behind invoices, expense notes) is retained for the
   invoice's period.
 - The lawful basis for each kind of personal data, and what the privacy notice tells people.

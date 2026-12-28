@@ -1,6 +1,6 @@
 ---
 name: cqrs-patterns
-description: "The architectural rules for event-sourced CQRS systems (dotnetcqrs, pocketcqrs, and the applications built on them): the one-way data flow, where invariants live, what read models may and may not be used for, projections, automations/process managers, eventual consistency, live views, access rules, removal, rebuilds, model-first testing, and personal data (GDPR: PII fields, erasure, the key service). Use BEFORE designing or changing any decider, projection, reactor/automation, query route, read model, command authorization, or a UI that shows read models; whenever tempted to poll (screens or jobs), retry with a sleep, wait for a projection to catch up, read a projection on the write path, or add a lock; whenever modelling a timer, schedule, webhook, ingress or call to an outside system (the boundary: messages enter and leave, sources are not in the model); and when reviewing or auditing such code. Runtime-specific workflow is in dotnetcqrs-domain and pocketcqrs-domain; this skill is the paradigm both follow."
+description: "The architectural rules for event-sourced CQRS systems (dotnetcqrs, pocketcqrs, and the applications built on them): the one-way data flow, where invariants live, what read models may and may not be used for, projections, automations/process managers, eventual consistency, live views, access rules, removal, rebuilds, model-first testing, and personal data (GDPR: PII fields, erasure, the key service). With a pattern catalogue by situation: unique names, reservations, limits, numbering, dated values, corrections, closing a period, long streams, repeats and late messages, failing calls, suspending. Use BEFORE designing or changing any decider, projection, reactor/automation, query route, read model, command authorization, or a UI that shows read models; whenever tempted to poll (screens or jobs), retry with a sleep, wait for a projection to catch up, read a projection on the write path, or add a lock; whenever modelling a timer, schedule, webhook, ingress or call to an outside system (the boundary: messages enter and leave, sources are not in the model); and when reviewing or auditing such code. Runtime-specific workflow is in dotnetcqrs-domain and pocketcqrs-domain; this skill is the paradigm both follow."
 ---
 
 # CQRS patterns: follow the data flow
@@ -273,6 +273,19 @@ The domain model is a directed graph. Messages cross its boundary in **three sha
       (a receiver reading commerce's money to return, 2026-12-15). It covers every program across a context
       boundary. Existing breaches are listed in the hub (`AUDIT-cross-context.md`) and are refactored, not copied.
 
+## Which pattern? Look it up by situation
+
+The rules say what must always hold. For **how to shape** a particular thing, `references/pattern-catalogue.md` has 27 patterns found
+in real systems here, looked up by situation. Read it when designing a stream, a process or a view, and whenever one of these comes up:
+
+- **something scarce:** a unique name, one at a time, numbers in order, so many a month, one item on one document;
+- **time:** a rate that changes, a period that closes, a stream that never ends, a day that comes;
+- **people's entries:** put right, withdrawn, said again; a forecast or score worked out from them;
+- **repeats, order and failure:** a message twice, late or early; an outside system that may not answer; waiting; stopping and resuming;
+- **several streams or systems:** a rule that needs another stream's fact; one event that starts many things; another system's facts.
+
+Each entry gives the scenario that proves it and whether it runs or has only been checked and, where known, when not to use it and what it costs.
+
 ## Before you write code that…
 
 | You're about to… | Stop and do instead |
@@ -316,6 +329,7 @@ The domain model is a directed graph. Messages cross its boundary in **three sha
 
 ## Reference
 
+- `references/pattern-catalogue.md`: the patterns, by situation (above).
 - `references/anti-patterns.md`: each anti-pattern, its symptom, the real case where it
   happened, and the fix. Includes the boundary ones (a source modelled in the graph; a generator
   changed to carry a source).
