@@ -222,16 +222,22 @@ Each of these produced a real defect in this project.
 - The caller's role is the auth record's `--cqrsRoleField` (default `role`), the same field read
   models' rules read; the server stops a user setting it on themselves. Refused → `403` with the
   policy's message.
+- **Who the caller is:** with `--cqrsSubjectField`, the id in that field, for read rules, ownership of both kinds and the
+  command's `actor` alike (v0.48.0; before it, the actor was the record's id, so `requiredOwnership.stateField` refused an
+  owner another program had named). A caller whose record has none owns nothing and is recorded as
+  `<collection>:<record id>`. A generated first command takes its owner from what the caller sends: put the caller in, in a
+  step in front, or only let an operator send it.
 - Commands a reactor dispatches are not checked: the check is on the gateway.
 - **A machine caller** (a scheduled job, an intake) is a `users` account holding its own role, not a
   superuser: a superuser token lasts 24 hours. Mint a long-lived token with
   `POST /api/collections/users/impersonate/<id>` `{"duration": <seconds>}` as a superuser; resetting
   the account's password kills every token it had (that is the rotation).
-- **People signed in by a frontend** (v0.47.0 on), when the screens are a program of their own: the frontend signs them in at the
+- **People signed in by a frontend** (use v0.48.0 or later), when the screens are a program of their own: the frontend signs them in at the
   installation's identity provider and sends its access token as the bearer token. The program takes it with
-  `--cqrsSignInIssuer`, `--cqrsSignInAudience` and `--cqrsSignInRole`: everyone gets that one role, and an id made from issuer
-  and subject. That id is in the events for good, and a new issuer address or application makes everyone somebody else, so
-  settle where a person is kept before real people sign in. These are the deployment's flags, never the model's.
+  `--cqrsSignInIssuer`, `--cqrsSignInAudience`, `--cqrsSignInRole` and `--cqrsSubjectField=subject`: everyone gets that one
+  role, and is known by the provider's own id for them, as in every other program it signs them in to. (Without the last flag
+  the id is made here from issuer and subject, and no other program knows it.) That id is in the events for good, and a
+  provider that names its people afresh makes everyone somebody else, so settle it before real people sign in. These are the deployment's flags, never the model's.
 - **People signing in to a Go program's own pages** (pocketcqrs-extensions `staffsignin`, v0.9.0 on): OpenID
   Connect with PKCE against the installation's identity provider (`staffsignin.FromEnv(prefix, defaultRole,
   basePath)`, `Register(se, c, Hooks{SignedIn, Refused})`). The role comes from the person's groups,
