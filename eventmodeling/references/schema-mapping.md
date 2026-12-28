@@ -47,7 +47,9 @@
   `%3A`, joined by `:` in the order listed). No event may carry the joined field, and a list is not allowed with
   `count`, `sum` or `groupBy`. Keyed only by the entry's own id (a book, say), one stream's events can change another's
   row: two members listing the same book share it, or one sends another's id. Listing the stream's id with it (member and
-  book) prevents that.
+  book) prevents that. Both generators' warning about a row under another id suggests the one-field form: add the stream's id.
+  Use text for the parts. In pocketcqrs (v0.45.0) a `match` filter beside `rowKeyField` misses rows. Changing the key of a view
+  that already has rows fails there: give the view a new name instead.
 - **A row that goes away**: `removedByEventIds`, and the event must be in `builtFromEventIds` too
   (3.9.0). An event that removes something must remove it from every view that lists it
   (`cqrs-patterns` rule 5).
