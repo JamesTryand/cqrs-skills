@@ -18,9 +18,9 @@ been seen used). **Checked**: a model has scenarios for it, or a test; not claim
 | a rule seems to need a lookup before it can decide | 1, 3 |
 | one stream's rules have become a tangle | 2 |
 | people's entries share a view, or an entry's stream changes | 4 |
-| a name, address or number may belong to one thing only | 5 |
+| a name, address, number or time slot may belong to one thing only | 5 |
 | the last step costs money, or can't be undone | 6 |
-| one document gathers many items, each allowed on one document | 7 |
+| one document gathers many items, each allowed on one document; one booking needs several things at once | 7 |
 | numbers must run in order | 8 |
 | a plan allows so many, or so many a month | 9 |
 | the same thing is asked for while the first ask is under way | 10 |
@@ -40,7 +40,8 @@ been seen used). **Checked**: a model has scenarios for it, or a test; not claim
 | a decision needs facts another system owns | 24 |
 | a program states its settings every time it starts | 25 |
 | several inner reasons lead to one outcome others care about | 26 |
-| a new subscriber or rule meets old history | 27 |
+| a new subscriber, automation or call out meets old history | 27 |
+| any field is about a person | `personal-data.md`, first |
 
 ## Choosing the stream
 
@@ -68,8 +69,8 @@ been seen used). **Checked**: a model has scenarios for it, or a test; not claim
 - **Every way it can end gives an answer,** or a recorded wait that something will end (20). If something waits (a page, another stream),
   an outcome that records nothing leaves it waiting for ever. Show "being checked" at the ask, and the result at the answer.
 - **Not when** the two facts could live in one stream (1): that is simpler. Between systems the same shape works by public events (rule 14).
-- **Prove it:** a late answer to an earlier ask changes nothing.
-- **Status:** running (commerce, control-plane, page-maker).
+- **Prove it:** a late answer to an earlier ask changes nothing, unless it reports something real (19).
+- **Status:** running (commerce, control-plane, page-maker). Two answers in the page maker don't yet say which ask they are for.
 
 ### 4. Name a view's row by everything that makes it unique
 - **Ask of every view:** who else can write this row? If an id chosen by one person can be sent by another, the row needs the stream too.
@@ -89,6 +90,8 @@ been seen used). **Checked**: a model has scenarios for it, or a test; not claim
   for one thing lose that rule.
 - **Limits:** say what a name may be (`is: notWebName`, 6.5.0, for web names), and decide on purpose whether a retired thing keeps its name.
 - **Not when** the name is personal data (an email address): stream ids are not encrypted (`personal-data.md`).
+- **A place at a time is a name too:** one stream for each slot, or for each room and night (`eventmodeling`'s hotel example), so its existing is the
+  guard. This needs fixed slots; lengths that overlap freely are not solved here.
 - **Prove it:** a second owner is refused; a freed name can be taken again.
 - **Status:** running (page-maker).
 
@@ -172,6 +175,8 @@ been seen used). **Checked**: a model has scenarios for it, or a test; not claim
 
 ### 14. Something happens when a day comes
 - **Shape:** the command carries "today"; the stream compares it with a date it already holds, so a late or repeated message is harmless.
+- **One message reaches one stream.** Keep all that is open in that stream (12), or send to every open one and let each decide (23). Never match
+  on the day itself: a day whose message was missed is then lost.
 - **Then choose who sends it.** If nothing needs it until the person is next here, their next use sends it: no scheduler (the Journal's years;
   decided, not built). If it must happen without them (income, a lapse), one daily "today is this day" does, and the stream decides what is due.
 - **Prove it:** too early records nothing (a refusal, or as 18 says); days late still works; twice changes nothing.
@@ -219,9 +224,10 @@ been seen used). **Checked**: a model has scenarios for it, or a test; not claim
   day, an address changed from A to B and back to A on one day lost its last change.
 - **A late statement from another system** should not undo a newer one: let it carry the sender's stream position, and pass over an older one
   (coordinating document 0.4.0; `eventmodeling` `references/systems.md`). In the frameworks; no system uses it yet.
+  A sender outside our systems has no such position: use its own version number or time.
 - **One fact on a stream has one writer.** Two automations recording the same answer can swap order on a replay.
 - **Prove it:** send each message twice, and an old one after a new one.
-- **Status:** the refusals and "nothing recorded" are running (commerce, tenancy, control-plane). Tenancy's automations still refuse some repeats by name.
+- **Status:** the refusals and "nothing recorded" are running (commerce, tenancy, control-plane). Tenancy's automations and payments still refuse some repeats by name.
 
 ### 19. Ask outside, and always hear back
 - **Shape:** the owner records the ask as an event; its call out follows; the answer **or the giving up** comes back as a command to the same stream
@@ -250,7 +256,8 @@ been seen used). **Checked**: a model has scenarios for it, or a test; not claim
 
 **What the frameworks do for you:** reactions to one stream run in the order of their events; a failure (not a refusal) is retried for about an hour,
 then kept for a person (at once, for an erased person), and later reactions to that stream wait behind it (pocketcqrs v0.42.0, dotnetcqrs 0.58.0). A refused automation leaves
-no trace but a log line, so model a refusal that matters as an event. "Does not exist" counts as a refusal.
+no trace but a log line, so model a refusal that matters as an event. For an automation, "does not exist" counts as a refusal. Between systems,
+pocketcqrs' carrier tries it again, then keeps it for a person; dotnetcqrs' logs it and drops it.
 
 ### 22. Stop, and go back to the right place
 - **Shape:** if reasons for being stopped can overlap, keep **each in its own field** (unpaid, set aside by a person, its host stopped). Bringing back
@@ -270,10 +277,11 @@ no trace but a log line, so model a refusal that matters as an event. "Does not 
 ## Between systems
 
 ### 24. Keep your own copy of another's facts
-- **Shape:** rule 14, in practice: a command here for each public event you need (`record-account-owner`), sent only by the sending system's own role; `expects` (6.2.0)
+- **Shape:** rule 14, in practice: a command here for each public event you need (`record-account-owner`), sent only by the sending system's own role (and the operator); `expects` (6.2.0)
   names the events and fields relied on. Subscribe from the first event that could matter, not when the need arises.
 - **Facts from two systems come in either order.** Accept each alone, and go on when both are there (20).
-- **A public event changes only by a new version.** A receiver written for the old one stops receiving it, so change every receiver with it.
+- **A public event changes only by a new version.** A receiver is not given it until it names the new version, and skips the old one once it does: release the
+  sender first, then every receiver.
 - **Things sold or allowed cross as one typed list,** never as text each receiver reads its own way.
 - **Prove it:** both orders; an older statement after a newer one.
 - **Status:** running (page-maker, control-plane, tenancy; `expects` in the last two). Not yet shown there: an older statement after a newer one.
@@ -298,7 +306,8 @@ no trace but a log line, so model a refusal that matters as an event. "Does not 
 - **Prove it:** start the new version over the previous version's data, and look at what leaves.
 - **What happens if you do nothing:** a new automation reads the log from the beginning and acts on all of it, in both frameworks, unless its target refuses.
   In pocketcqrs' `extcaller`, a rule on a caller that has never run starts at the end of the log; one added to a running caller, where that caller is.
-  `Backfill`, on a new caller, takes the past on purpose.
+  `Backfill`, on a new caller, takes the past on purpose. **In dotnetcqrs a new call out calls for every old event:** set its checkpoint to the end
+  of the log before it first runs. A new publisher sends its whole history, so check what each receiver does with old messages.
 - **Status:** as the frameworks work today.
 
 ## No pattern yet
@@ -308,6 +317,8 @@ Met, and not solved in a real model here. Say so to the user, and model it from 
 - a queue for something scarce, whose offer lapses to the next in line;
 - undoing an event that has already set off others in other streams (15 and 17 each cover a part);
 - a deposit held, and given back;
+- a result corrected after somebody acted on it (17 is the shape for money);
+- lengths of time that may overlap freely (5 needs fixed slots);
 - working out a date from another ("three days later"): whoever sends the command works it out; no declared rule can.
 
 ## The systems named here

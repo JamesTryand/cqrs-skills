@@ -28,8 +28,8 @@ An edge **never names its carrier** (a queue, a topic, a URL): that is a source 
 
 1. **The receiver owns the translation.** An internal edge maps into the receiving command's fields,
    in the receiver's terms.
-2. **The target id comes from the source event**, so a redelivery reaches the same stream and is
-   refused as already done.
+2. **The target id comes from the source event**, so a redelivery reaches the same stream, which
+   knows it: refused as already done, or accepted with nothing recorded.
 3. **Only public events and commands, at their version.** In each EventModel document, mark what
    other systems may use with `"public": {"version": 1}` (4.2.0). Anything unmarked is private and
    free to change; a public one changes only by a new version.
@@ -116,8 +116,8 @@ edge's `derived` sets a command field from it (`"statement": "sequence"`) or fro
 (`"usageId": "targetId"`). `targetId` may list several fields: each part has `%` written `%25` and `:` written
 `%3A`, and the parts are joined with `:`; a missing or empty part means no target, and the message is dropped. Use
 the sequence when a sender states a value again and again (a plan's use this month): the receiving stream keeps the
-highest sequence it took, and refuses an older one by name, so a late or repeated statement changes nothing and the
-carrier treats the refusal as done. This holds only while one sender stream states each target: positions in two
+highest sequence it took, and accepts an older one with nothing recorded, so a late or repeated statement changes nothing (a
+refusal by name works too: the carrier treats it as done). This holds only while one sender stream states each target: positions in two
 streams are not comparable. A message lacking the sequence its edge derives is a dead letter, never applied
 with a made-up number. An example may give `"sequence"` beside `given`. Older releases refuse `derived` and a target
 of several fields.

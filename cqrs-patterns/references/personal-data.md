@@ -146,7 +146,7 @@ what lawful basis is a business and legal call for each system, made with whoeve
 - Who may **ask** for erasure (self, which roles), and who may **hold, approve or erase directly**.
 - How long erasable data is **kept at most** (storage limitation), and what erases it then. A
   period is a source's job, outside the model: a clock sends "today is this day", and the owner
-  decides from its own stream what is due (`cqrs-patterns` rules 11 and 14). The date arrives on the command,
+  decides from its own stream what is due (`cqrs-patterns` rules 11 and 14; how one message reaches many streams: `pattern-catalogue.md`, 14). The date arrives on the command,
   never from a decider's clock. The privacy notice states a period only once something enforces it.
   An older example, landing-pages `retention/` (30 days unconfirmed, 12 months otherwise), has a job that
   reads a view to find what is due: don't copy that part.

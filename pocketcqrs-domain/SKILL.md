@@ -40,7 +40,7 @@ writes (`403`, naming the command API).
 
 The paradigm both runtimes follow (one-way flow, invariants in streams, eventual consistency
 accepted, no polling, no locks, no retry-with-sleep) is in the `cqrs-patterns` skill, along
-with its anti-pattern catalogue. In PocketCQRS terms:
+with its anti-pattern catalogue and a catalogue of patterns by situation. In PocketCQRS terms:
 
 - **Live views are built in.** Projection-owned collections are served by PocketBase's REST
   and **realtime subscriptions** (SSE) (`docs/consuming.md`). A screen subscribes to the

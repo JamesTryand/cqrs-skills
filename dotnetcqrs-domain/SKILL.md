@@ -5,7 +5,7 @@ description: "Work on dotnetcqrs or a host built on it: EventModel-first changes
 
 # Working with dotnetcqrs
 
-**Read `cqrs-patterns` first.** This skill covers the workflow; that one covers the rules. When
+**Read `cqrs-patterns` first** (its `references/pattern-catalogue.md` has patterns by situation). This skill covers the workflow; that one covers the rules. When
 the two seem to disagree, the paradigm wins and this file is out of date.
 
 Where the repos live differs per machine; look them up rather than assuming a path (the
