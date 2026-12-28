@@ -227,6 +227,11 @@ Each of these produced a real defect in this project.
   superuser: a superuser token lasts 24 hours. Mint a long-lived token with
   `POST /api/collections/users/impersonate/<id>` `{"duration": <seconds>}` as a superuser; resetting
   the account's password kills every token it had (that is the rotation).
+- **People signed in by a frontend** (v0.47.0 on), when the screens are a program of their own: the frontend signs them in at the
+  installation's identity provider and sends its access token as the bearer token. The program takes it with
+  `--cqrsSignInIssuer`, `--cqrsSignInAudience` and `--cqrsSignInRole`: everyone gets that one role, and an id made from issuer
+  and subject. That id is in the events for good, and a new issuer address or application makes everyone somebody else, so
+  settle where a person is kept before real people sign in. These are the deployment's flags, never the model's.
 - **People signing in to a Go program's own pages** (pocketcqrs-extensions `staffsignin`, v0.9.0 on): OpenID
   Connect with PKCE against the installation's identity provider (`staffsignin.FromEnv(prefix, defaultRole,
   basePath)`, `Register(se, c, Hooks{SignedIn, Refused})`). The role comes from the person's groups,
