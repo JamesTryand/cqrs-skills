@@ -35,6 +35,9 @@ naming each thing, rather than generated without it. Runtime workflow after gene
   or the command (as `idAttribute`) lacks, and (v0.24.0) one whose trigger and command declare a field of one name
   with different types. A redelivery reaches the same stream and is skipped. It
   never reads the slice's `readModelId`, and says so.
+- **Describes the API** (v0.46.0): `schema openapi <model> --lang js|go --out openapi.json` writes the commands and reads as
+  OpenAPI ("Swagger") for whoever writes a client. A refusal decided in hand-written code is in it only when an `error`
+  scenario shows it, so give each one a scenario. dotnetcqrs has no such command yet.
 - **Personal fields** (`pii`): the Go target (`--lang go`) encrypts them; the JS target refuses them.
 - **Not carried into code**: screens, actor lanes, chapters, slice status. Hotspots go to the domain
   document.
