@@ -117,7 +117,8 @@ host").
 - **`removedByEventIds`** (schema 3.9.0) deletes the row the event's stream keys. It must
   also be in `builtFromEventIds`.
 - **`refuseWhen`** (3.10.0/3.11.0) and **`outcomes`** (3.12.0, `repeated` 3.13.0) are generated
-  into `Decide`. **`rowKeyField`** (3.14.0) keys a read model's row by an event field.
+  into `Decide`. **`rowKeyField`** (3.14.0) keys a read model's row by an event field, or (6.7.0) by a
+  list of them; see `eventmodeling`'s `references/schema-mapping.md`.
 - **`requiredOwnership.stateField`** (schema 3.15.0): the aggregate decides who owns it from
   its own state.
   - Use it for anything an entity's own stream knows (the member who made a record). `via`

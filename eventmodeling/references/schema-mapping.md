@@ -1,4 +1,4 @@
-# The method in the schema (eventmodelschema 6.6.0)
+# The method in the schema (eventmodelschema 6.7.0)
 
 ## Concept to schema
 
@@ -42,7 +42,12 @@
   slug refuses it otherwise: `{"command": "slug", "is": "notWebName"}` (6.5.0; 1 to 63 of `a`-`z`, `0`-`9`, `-`, no `-` first
   or last; an unset value is neither `webName` nor `notWebName`). Refuse where a person types it, not in a later step.
 - **One stream, many rows**: `rowKeyField` names the field (on every event the view is built from or
-  removed by) that picks the row, in place of the stream (3.14.0).
+  removed by) that picks the row, in place of the stream (3.14.0). It names one field, or (6.7.0) a list of two or more
+  that name the row together; the view's own `idAttribute` field then holds their values joined (`%` as `%25`, `:` as
+  `%3A`, joined by `:` in the order listed). No event may carry the joined field, and a list is not allowed with
+  `count`, `sum` or `groupBy`. Keyed only by the entry's own id (a book, say), one stream's events can change another's
+  row: two members listing the same book share it, or one sends another's id. Listing the stream's id with it (member and
+  book) prevents that.
 - **A row that goes away**: `removedByEventIds`, and the event must be in `builtFromEventIds` too
   (3.9.0). An event that removes something must remove it from every view that lists it
   (`cqrs-patterns` rule 5).
