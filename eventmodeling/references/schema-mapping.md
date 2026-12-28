@@ -1,4 +1,4 @@
-# The method in the schema (eventmodelschema 6.5.0)
+# The method in the schema (eventmodelschema 6.6.0)
 
 ## Concept to schema
 
@@ -46,6 +46,13 @@
 - **A row that goes away**: `removedByEventIds`, and the event must be in `builtFromEventIds` too
   (3.9.0). An event that removes something must remove it from every view that lists it
   (`cqrs-patterns` rule 5).
+- **A stream that would never end** is split into periods, each a stream of its own (6.6.0). The event that opens one says
+  `continues: <field>`, naming the stream before it; the event that closes one says `carriesTo: <field>`, naming the one that
+  continues it, and the state goes with it. Until then a decision replays both; after, the closed stream refuses every
+  command. In a command scenario a given event's `stream` names the stream it was recorded on. What sends the closing
+  command when its day comes is a source, never in the model.
+- **A setting that changes over time** carries the day it counts from as a field; the latest one from on or before a day
+  counts on it. Keep each as its own event, and never apply today's setting to days before it.
 - **A field set by which event fired**: derivation `byEvent` with `values` (3.16.0).
 - **Who may send**: `requiredRole` on every command where anyone can sign up; `requiredOwnership`,
   `scope` for finer rules. **Who may read**: `requiredRole`, `selfAccess`, `grantsAccess` on a view; `public: true` (6.3.0) for a

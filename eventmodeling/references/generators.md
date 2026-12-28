@@ -38,6 +38,9 @@ naming each thing, rather than generated without it. Runtime workflow after gene
 - **Personal fields** (`pii`): the Go target (`--lang go`) encrypts them; the JS target refuses them.
 - **Not carried into code**: screens, actor lanes, chapters, slice status. Hotspots go to the domain
   document.
+- **A stream continued by another** (schema 6.6.0; pocketcqrs v0.44.0, dotnetcqrs 0.60.0): the closing event and the state are
+  written together, the state at sequence 0 of the next stream, which no consumer is given. Code that changes how the state is
+  built passes it over and replays the older streams, the same answer but slower, until the next closing.
 - **An open question** (schema 6.5.0; pocketcqrs v0.43.0, dotnetcqrs 0.59.0) leaves out each
   automation it starts, even one that other events start too, and its place in each read model; the report names both,
   and everything else is generated and verified. An answered question still waited for is an error. `verify --release`
