@@ -157,7 +157,10 @@ host").
   `MapCqrsGateway(authorize: ...)` calls the generated `AuthorizeAsync`. Without a declaration
   `Program.cs` is unchanged and every command is open to any caller.
   - Role and subject come from the claims named by `Cqrs:RoleClaim` (default `role`) and
-    `Cqrs:SubjectClaim` (default `ClaimTypes.NameIdentifier`).
+    `Cqrs:SubjectClaim` (since 0.63.0 by default `oid`, then the token's subject; before, `ClaimTypes.NameIdentifier`).
+  - Since 0.63.0 that id is the event's actor too (`CqrsGatewayEndpoints.SubjectId`), so `stateField` and `via` know one
+    person by one id. Before, the actor could be the application (`azp`), and everyone using it one owner. Never resolve
+    an owner from `azp`; for Entra ID set `MapInboundClaims = false`. A token naming nobody owns nothing.
   - The scaffold has no sign-in, so a declared command answers 403 until the host adds one.
   - Command names match whatever their case; `dataSubject` commands keep their refusal.
 - **`dataSubjects.erasure`** (3.2.0, 3.7.1): who may send `RequestErasure` (`self`, `roles`, `self`
