@@ -177,8 +177,8 @@ been seen used). **Checked**: a model has scenarios for it, or a test; not claim
 - **Shape:** the command carries "today"; the stream compares it with a date it already holds, so a late or repeated message is harmless.
 - **One message reaches one stream.** Keep all that is open in that stream (12), or send to every open one and let each decide (23). Never match
   on the day itself: a day whose message was missed is then lost.
-- **Then choose who sends it.** If nothing needs it until the person is next here, their next use sends it: no scheduler (the Journal's years;
-  decided, not built). If it must happen without them (income, a lapse), one daily "today is this day" does, and the stream decides what is due.
+- **Then choose who sends it.** If nothing needs it until the person is next here, their next use sends it: no scheduler (the Journal's years,
+  `domslog/step/years.go`). If it must happen without them (income, a lapse), one daily "today is this day" does, and the stream decides what is due.
 - **Prove it:** too early records nothing (a refusal, or as 18 says); days late still works; twice changes nothing.
 - **Status:** checked (too early: the Journal's years; late and twice: closing a day in the business system).
 
