@@ -219,7 +219,8 @@ External calls (ExtCaller) have their own outbox, `IExtCallOutbox`: the consumer
 a caller that has never run starts at the end of the log, one that has makes every call it owes. `Backfill = true` on a
 rule takes the past on purpose, refused where the caller has run or the rule has a start. Earlier releases called for
 every old event. Since 0.64.0 both workers go on after the database fails, and a waiting call whose rule was taken away
-becomes a dead letter. A crash can repeat a call: send the outside a key to know it by.
+becomes a dead letter. Since 0.65.0 a follow-up that meets a passing failure (unreachable, slow, 5xx) is tried again without calling
+out again, and nothing goes out while the store cannot be written. A crash can repeat a call: send the outside a key to know it by.
 
 **Who calls, and when, is not in the model.** ExtCaller's configuration and any scheduler that
 sends a command are *sources*, configured by surface tooling, never in the EventModel document and
@@ -257,7 +258,8 @@ JetStream, `JamesTryand.DotnetCqrs.Edges.Nats`:
   and the edge, so a redelivery is skipped. A refusal is acknowledged; a conflict or a failure around the decision
   is redelivered after a pause, then dead-lettered; an unknown aggregate is dead-lettered. Since 0.64.0 a refusal because
   what the command needs does not exist yet is redelivered too, and a message whose dead letter could not be written stays
-  with the carrier. Since 0.47.0 a newer
+  with the carrier. Since 0.65.0 one that cannot be translated is a dead letter and does not stop the rest. Its dead letters
+  are listed, but `--retry-dead-letter` cannot send them again. Since 0.47.0 a newer
   version than the edges name is held (`EdgeRetry.Hold`) until a receiver names it, so a version change can deploy its
   sender first; an older version or an unknown event is skipped, so keep the old version's edge in the document while a
   version changes.

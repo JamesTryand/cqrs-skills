@@ -258,7 +258,8 @@ been seen used). **Checked**: a model has scenarios for it, or a test; not claim
 **What the frameworks do for you:** reactions to one stream run in the order of their events; a failure (not a refusal) is retried for about an hour,
 then kept for a person (at once, for an erased person), and later reactions to that stream wait behind it (pocketcqrs v0.42.0, dotnetcqrs 0.58.0). A refused automation leaves
 no trace but a log line, so model a refusal that matters as an event. For an automation, "does not exist" counts as a refusal. Between systems,
-both carriers try it again, then keep it for a person (dotnetcqrs from 0.64.0; before, it was logged and dropped).
+both carriers try it again, then keep it for a person (dotnetcqrs from 0.64.0; before, it was logged and dropped). "For a person" means with the
+program's own dead letters, where they are counted, listed and sent again (pocketcqrs-extensions from v0.16.0; before, in a file nobody read).
 
 ### 22. Stop, and go back to the right place
 - **Shape:** if reasons for being stopped can overlap, keep **each in its own field** (unpaid, set aside by a person, its host stopped). Bringing back
