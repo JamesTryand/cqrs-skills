@@ -249,7 +249,8 @@ been seen used). **Checked**: a model has scenarios for it, or a test; not claim
 - **Shape:** messages for different streams can overtake each other. The stream the early one reaches **records it as held** (`reinstatement-held`), and
   applies it with the one it follows. A message that matches no record is held with its reason, never dropped.
 - **Never to refuse late what was sold:** holding a payment because of a rule that could have been checked before it is the wrong order (rule 13).
-- **Limits:** someone must hear of what stays held. In payments that is still open: a held payment reaches neither the buyer nor the operator.
+- **Limits:** someone must hear of what stays held. In payments that is half open: commerce hears of a held payment, and the operator has a list of them
+  and says when each was refunded (built, not yet running); its buyer is still told nothing.
 - **Not when** both can go to one stream (2), which removes the problem.
 - **Prove it:** both orders end in the same state.
 - **Status:** checked (the business system); holding a payment that fits nothing is running (payments).
