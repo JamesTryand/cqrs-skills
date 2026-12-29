@@ -61,6 +61,8 @@
 - **A setting that changes over time** carries the day it counts from as a field; the latest one from on or before a day
   counts on it. Keep each as its own event, and never apply today's setting to days before it.
 - **A field set by which event fired**: derivation `byEvent` with `values` (3.16.0).
+- **What a request must carry**: the generated gateway refuses a command without a field that is neither `optional` nor
+  left out by an accepted scenario, so mark `optional` what a sender may leave out.
 - **Who may send**: `requiredRole` on every command where anyone can sign up; `requiredOwnership`,
   `scope` for finer rules. **Who may read**: `requiredRole`, `selfAccess`, `grantsAccess` on a view; `public: true` (6.3.0) for a
   view anyone may read, said rather than left to a generator's default (never with personal data).

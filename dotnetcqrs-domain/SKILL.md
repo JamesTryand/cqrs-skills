@@ -155,7 +155,12 @@ host").
 - **A command's authorization declarations combine:** every one it declares must hold.
 - **`generate --host` enforces them (0.36.0)** when the document declares any command permission:
   `MapCqrsGateway(authorize: ...)` calls the generated `AuthorizeAsync`. Without a declaration
-  `Program.cs` is unchanged and every command is open to any caller.
+  `Program.cs` checks nobody's right to send (`dataSubject` commands aside); it passes `requests:` either way.
+- **The gateway refuses a request its document does not describe** (from 0.66.0, `400`): a field neither `optional` nor
+  left out by an accepted scenario is absent or `null`, or the `idAttribute` field is not the id in the address.
+  `generate --host` writes `Generated.CommandRequests` and passes `requests:` to `MapCqrsGateway`; a hand-finished
+  `Program.cs` checks nothing until it passes it. What the host sends itself is not checked; what a
+  `GatewayFollowUpDispatcher` in another program sends is.
   - Role and subject come from the claims named by `Cqrs:RoleClaim` (default `role`) and
     `Cqrs:SubjectClaim` (since 0.63.0 by default `oid`, then the token's subject; before, `ClaimTypes.NameIdentifier`).
   - Since 0.63.0 that id is the event's actor too (`CqrsGatewayEndpoints.SubjectId`), so `stateField` and `via` know one

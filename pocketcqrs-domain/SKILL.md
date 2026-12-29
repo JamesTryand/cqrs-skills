@@ -228,6 +228,11 @@ Each of these produced a real defect in this project.
   `<collection>:<record id>`. A generated first command takes its owner from what the caller sends: put the caller in, in a
   step in front, or only let an operator send it.
 - Commands a reactor dispatches are not checked: the check is on the gateway.
+- **The gateway also refuses a request its document does not describe** (`400`, the release after v0.50.0): a field
+  neither `optional` nor left out by an accepted scenario is absent or `null`, or the `idAttribute` field is not the id
+  in the address. `schema import` writes it as `//@request` lines (import again to get them); a Go program has it from
+  `h.DeclareCommands`. It holds for a superuser too. Not checked: reactors, links, in-process call outs, and HTTP callers
+  in `--cqrsExternalCallerCollection`; a `cmd/extcaller` signed in any other way is checked.
 - **A machine caller** (a scheduled job, an intake) is a `users` account holding its own role, not a
   superuser: a superuser token lasts 24 hours. Mint a long-lived token with
   `POST /api/collections/users/impersonate/<id>` `{"duration": <seconds>}` as a superuser; resetting
