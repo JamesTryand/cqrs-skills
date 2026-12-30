@@ -1,4 +1,4 @@
-# The method in the schema (eventmodelschema 6.7.0)
+# The method in the schema (eventmodelschema 6.7.1)
 
 ## Concept to schema
 
@@ -48,8 +48,10 @@
   `count`, `sum` or `groupBy`. Keyed only by the entry's own id (a book, say), one stream's events can change another's
   row: two members listing the same book share it, or one sends another's id. Listing the stream's id with it (member and
   book) prevents that. Both generators' warning about a row under another id suggests the one-field form: add the stream's id.
-  Use text for the parts. In pocketcqrs (v0.45.0) a `match` filter beside `rowKeyField` misses rows. Changing the key of a view
-  that already has rows fails there: give the view a new name instead.
+  The field, or every field of a list, must be text (`string` or `uuid`; 6.7.1), and both generators refuse others. In
+  pocketcqrs before v0.52.0 a `match` filter beside `rowKeyField` misses rows. The key of a view that already has rows
+  can't be changed (pocketcqrs v0.52.0 and dotnetcqrs 0.67.0 refuse it at the start and touch nothing): give the view a
+  new name instead.
 - **A row that goes away**: `removedByEventIds`, and the event must be in `builtFromEventIds` too
   (3.9.0). An event that removes something must remove it from every view that lists it
   (`cqrs-patterns` rule 5).

@@ -76,8 +76,9 @@ been seen used). **Checked**: a model has scenarios for it, or a test; not claim
 - **Ask of every view:** who else can write this row? If an id chosen by one person can be sent by another, the row needs the stream too.
 - **Shape:** `rowKeyField` with one field (3.14.0) when only its owner can send that id; a list such as journal and entry (6.7.0;
   pocketcqrs v0.45.0, dotnetcqrs 0.61.0) otherwise. The view's `idAttribute` field holds them joined, and nothing parses it (rule 12).
-- **Limits:** use text for the parts. A list can't stand beside `count`, `sum` or `groupBy`. In pocketcqrs a `match` search on an ordinary field
-  beside any `rowKeyField` misses rows (on personal data it is refused). The key of a view that has rows can't be changed: give the view a new name.
+- **Limits:** the parts must be text (`string` or `uuid`; schema 6.7.1). A list can't stand beside `count`, `sum` or `groupBy`. In pocketcqrs before
+  v0.52.0 a `match` search on an ordinary field beside any `rowKeyField` misses rows (on personal data it is refused). The key of a view that has rows can't be changed (refused at the start from
+  pocketcqrs v0.52.0, dotnetcqrs 0.67.0): give the view a new name.
 - **Prove it:** somebody else sends the same id in their own stream, and mine stays. Example: eventmodelschema's `several-key-fields.json`.
 - **Status:** checked (the Journal). Found when entries moved to another stream: the lists were keyed by the entry's id alone.
 
@@ -309,8 +310,9 @@ program's own dead letters, where they are counted, listed and sent again (pocke
 - **Prove it:** start the new version over the previous version's data, and look at what leaves.
 - **What happens if you do nothing:** a new automation reads the log from the beginning and acts on all of it, in both frameworks, unless its target refuses.
   A call out does not: in both frameworks (dotnetcqrs from 0.62.0), a rule on a caller that has never run starts at the end of the log; one added to a
-  running caller, where that caller is. `Backfill`, on a new caller, takes the past on purpose. A new publisher sends its whole history, so check what
-  each receiver does with old messages.
+  running caller, where that caller is. `Backfill`, on a new caller, takes the past on purpose, and is refused on a rule that already has a start
+  (pocketcqrs v0.52.0, dotnetcqrs 0.62.0). A new publisher sends its whole history, so check what each receiver does with old messages. A link
+  made later on a publisher that has run does not carry what happened before; nor does a program that starts to listen later hear it: both say so when it is made (pocketcqrs v0.52.1, dotnetcqrs 0.67.1).
 - **Status:** as the frameworks work today.
 
 ## No pattern yet
