@@ -26,3 +26,7 @@ the binary as `pocketcqrs skill install`); that copy is the one its users get.
 
 A platform release that changes what the generator honours (for example dotnetcqrs 0.27.0's
 `requiredOwnership.stateField`) updates `dotnetcqrs-domain` here in step with the release.
+
+## License
+
+MIT (see `LICENSE`).
