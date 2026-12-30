@@ -127,7 +127,9 @@ been seen used). **Checked**: a model has scenarios for it, or a test; not claim
   when a plan changes. For so many a month, the command carries the month: a later one starts the count again, an earlier one is refused.
 - **Who suffers at the limit?** Where it would be an outsider (a visitor answering a form), keep what they sent, count it and tell the
   owner; refuse only at a far higher ceiling. (There the owner can see the count; being told is not built.)
-- **Limits:** no declared rule can add one yet, so the count is written by hand.
+- **Limits:** an outcome's `set` counts (schema 6.8.0): `{"state": "left", "plus": 1}` or `"minus": 1`; before it, by hand. A count does not know *what* it
+  counted. Where the same thing may be told twice, or given back, give each thing a record of its own (2) that says so once, and count from its
+  events: the page allowance keeps one for each purchase and each page, so a page refused and then cancelled gives nothing back.
 - **Prove it:** the last one allowed, the first one refused, and a new month.
 - **Status:** checked (the feedback application).
 

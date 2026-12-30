@@ -1,4 +1,4 @@
-# The method in the schema (eventmodelschema 6.7.1)
+# The method in the schema (eventmodelschema 6.8.0)
 
 ## Concept to schema
 
