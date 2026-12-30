@@ -194,6 +194,8 @@ been seen used). **Checked**: a model has scenarios for it, or a test; not claim
   removes it from views (`removedByEventIds`). All stay in the stream, so if the second is withdrawn, the first counts again.
 - **Before any code, list every way a thing can be said:** first, again for the same day, corrected, withdrawn, corrected after withdrawal, about an
   earlier day, about a day to come, about a day that doesn't exist. Each is a scenario. Most of the Journal's faults were cases missing from this list.
+- **Left out is no change, `null` clears** (schema 6.9.0; pocketcqrs v0.54.0, dotnetcqrs 0.69.0), in the state and in every list. Clearing is
+  something that happened, so it is said.
 - **Only what changed is said anew:** correcting one part of an entry must not make its other parts newer than what was said since.
 - **Not when** others rely on it already (17), or ending is final: then the event ends the stream, and says so.
 - **Prove it:** withdraw the second and the first is back; a fact dated later changes nothing before its day.

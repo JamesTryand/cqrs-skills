@@ -145,8 +145,8 @@ server: a second program reading the server's events is another messaging layer 
 - Build the image's importer and program from the version `go.mod` pins (`go tool pocketcqrs` / `go build
   github.com/jamestryand/pocketcqrs`), not a checkout, so the code that writes `pb_functions` and the code that runs
   them are one release.
-- **What crosses from JavaScript:** a field a JavaScript decider leaves unset is stored, and published, as `null`.
-  A receiver treats a `null` target field as no target and drops the message, which is usually what you want.
+- **What crosses from JavaScript:** a field a JavaScript decider leaves unset is left out, stored and published, from v0.54.0 (`null` before).
+  `null` clears the field where it arrives, so send it only to say that (schema 6.9.0). A receiver treats a `null` target field as no target and drops the message, which is usually what you want.
 - On first start the publisher sends the whole history of each published event (its checkpoint starts at zero),
   so check what a receiver does with the old ones before deploying.
 

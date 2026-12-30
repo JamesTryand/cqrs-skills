@@ -1,6 +1,6 @@
 ---
 name: eventmodeling
-description: "Event Modeling as a method, done with the user, ending in an EventModel document (eventmodelschema 6.8.0) that pocketcqrs or dotnetcqrs generates and verifies: brainstorm the events, plot them as a story, storyboard the screens, find the commands and views, swimlanes, a states-by-commands table per aggregate, Given/When/Then scenarios, the completeness check, the boundary check, then the JSON. Also when one model becomes several systems: public events and commands, and a coordinating document checked across them. Use when designing or changing a domain, running an event-modelling workshop, writing or reviewing an EventModel document, slices, scenarios or swimlanes, or splitting a model into systems. Architecture rules are in cqrs-patterns; generating and running code is in pocketcqrs-domain and dotnetcqrs-domain."
+description: "Event Modeling as a method, done with the user, ending in an EventModel document (eventmodelschema 6.9.0) that pocketcqrs or dotnetcqrs generates and verifies: brainstorm the events, plot them as a story, storyboard the screens, find the commands and views, swimlanes, a states-by-commands table per aggregate, Given/When/Then scenarios, the completeness check, the boundary check, then the JSON. Also when one model becomes several systems: public events and commands, and a coordinating document checked across them. Use when designing or changing a domain, running an event-modelling workshop, writing or reviewing an EventModel document, slices, scenarios or swimlanes, or splitting a model into systems. Architecture rules are in cqrs-patterns; generating and running code is in pocketcqrs-domain and dotnetcqrs-domain."
 ---
 
 # Event Modeling, with the user
@@ -108,7 +108,7 @@ command field, and `targetId` may list several fields; `references/systems.md`),
 dotnetcqrs 0.56.0. pocketcqrs v0.39.0 also warns for an event a command's declared outcomes never name.
 6.5.0 (questions, notes that record a decision, `forEach`, `newId`, `is: webName`) needs pocketcqrs v0.43.0 or dotnetcqrs 0.59.0.
 6.6.0 (`continues`, `carriesTo`, a given event's `stream`) needs pocketcqrs v0.44.0 or dotnetcqrs 0.60.0.
-6.8.0 (an outcome's `set` counts: `{"state": "left", "plus": 1}`) needs pocketcqrs v0.53.0 or dotnetcqrs 0.68.0. 6.7.0 (a `rowKeyField` of several fields) needs pocketcqrs v0.45.0 or dotnetcqrs 0.61.0; 6.7.1 changes no shape (a
+6.9.0 (a field left out stays as it was; `null` clears it) needs pocketcqrs v0.54.0 or dotnetcqrs 0.69.0. 6.8.0 (an outcome's `set` counts: `{"state": "left", "plus": 1}`) needs pocketcqrs v0.53.0 or dotnetcqrs 0.68.0. 6.7.0 (a `rowKeyField` of several fields) needs pocketcqrs v0.45.0 or dotnetcqrs 0.61.0; 6.7.1 changes no shape (a
 `rowKeyField` names text, which pocketcqrs v0.52.0 checks, as dotnetcqrs already did).
 Both also warn of two mistakes every scenario can pass with, when they read a document: a row that lands under another id for want of a
 `rowKeyField`, and an automation whose command only starts something another command may have started. Settle each before generating.
