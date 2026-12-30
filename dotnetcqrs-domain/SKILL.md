@@ -106,7 +106,8 @@ host").
   - Holders of `requiredRole` see every row. Anyone else sees only their own rows, plus
     the rows a granting scope admits for them.
 - **An outcome's `set` copy** (schema 6.4.0, 0.55.0): `{"state": name}` or `{"command": name}` puts
-  that field on the event. Refused for a field that does not exist, of another type (a `number` is not
+  that field on the event. Schema 6.8.0 (0.68.0) also counts a state number, `{"state": name, "plus": 1}`
+  or `"minus": 1`. Refused for a field that does not exist, of another type (a `number` is not
   a `decimal`), or personal data at either end.
 - **`public: true`** (schema 6.3.0, 0.54.0): anyone reads every row; the generated query and
   live routes are `AllowAnonymous()`, so the host's `RequireAuthorization()` does not close them.

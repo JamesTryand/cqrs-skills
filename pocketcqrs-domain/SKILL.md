@@ -165,7 +165,8 @@ Each of these produced a real defect in this project.
   field passed, with "would append X — but the example data differs: ..." under its ✓ (v0.29.0 to v0.37.0). Two
   real defects passed that way: an automation copying its trigger's `status` into the event it started, and events
   missing fields the command never carried (the generated decider copies only what the command names, and, from
-  schema 6.4.0, what an outcome's `set` copies from the state or the command). From v0.38.0 such a
+  schema 6.4.0, what an outcome's `set` copies from the state or the command, or, 6.8.0 and v0.53.0, counts from a
+  number in the state). From v0.38.0 such a
   line is a failure (a field named `null` must be unset; a field not named is not compared); on an older release,
   grep for it in your build. From v0.39.0 verify also warns for each event a command's declared outcomes never
   name: the generated code never records it. And an automation copies every same-named

@@ -129,7 +129,8 @@ been seen used). **Checked**: a model has scenarios for it, or a test; not claim
   owner; refuse only at a far higher ceiling. (There the owner can see the count; being told is not built.)
 - **Limits:** an outcome's `set` counts (schema 6.8.0): `{"state": "left", "plus": 1}` or `"minus": 1`; before it, by hand. A count does not know *what* it
   counted. Where the same thing may be told twice, or given back, give each thing a record of its own (2) that says so once, and count from its
-  events: the page allowance keeps one for each purchase and each page, so a page refused and then cancelled gives nothing back.
+  events: the page allowance, as drawn on 2026-12-30 and not yet live, keeps one for each purchase and each page, so a page refused and
+  then cancelled gives nothing back. Every event that carries the counted number must give it: the frameworks read one left out differently.
 - **Prove it:** the last one allowed, the first one refused, and a new month.
 - **Status:** checked (the feedback application).
 
