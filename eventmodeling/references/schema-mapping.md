@@ -51,7 +51,8 @@
   The field, or every field of a list, must be text (`string` or `uuid`; 6.7.1), and both generators refuse others. In
   pocketcqrs before v0.52.0 a `match` filter beside `rowKeyField` misses rows. The key of a view that already has rows
   can't be changed (pocketcqrs v0.52.0 and dotnetcqrs 0.67.0 refuse it at the start and touch nothing): give the view a
-  new name instead.
+  new name instead. Rows keyed without the id of the event's own stream say why in `rowsSharedBecause` (6.10.0): both generators refuse a
+  document of 6.10.0 or later that doesn't, and one that gives a reason nothing needs.
 - **A row that goes away**: `removedByEventIds`, and the event must be in `builtFromEventIds` too
   (3.9.0). An event that removes something must remove it from every view that lists it
   (`cqrs-patterns` rule 5).

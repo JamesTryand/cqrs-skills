@@ -51,7 +51,8 @@ naming each thing, rather than generated without it. Runtime workflow after gene
 - **Every scenario is run** against the generated code. The event types are the assertion, and from
   v0.38.0 the example data too: each field a `then` event names must be what the code wrote, a field named
   `null` must be unset, and a field not named is not compared (before, a difference was only a note,
-  "would append X, but the example data differs"). A view scenario's given events are each on their own
+  "would append X, but the example data differs"). `unset` (6.10.0; pocketcqrs v0.55.0, dotnetcqrs 0.70.0) says which: `"cleared"`, written
+  as null, or `"leftOut"`, not there at all; on an automation's commands too. A view scenario's given events are each on their own
   stream (v0.38.0), so a read model whose rows are not one per stream fails without its `rowKeyField`. dotnetcqrs's
   verify does both from 0.56.0 (before, it compared event types only and put view events on the row's key). An `error` scenario passes only on its own message. A command
   scenario runs the command's authorization first, over views built from its given events. A `stateChange`

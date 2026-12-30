@@ -79,6 +79,8 @@ been seen used). **Checked**: a model has scenarios for it, or a test; not claim
 - **Limits:** the parts must be text (`string` or `uuid`; schema 6.7.1). A list can't stand beside `count`, `sum` or `groupBy`. In pocketcqrs before
   v0.52.0 a `match` search on an ordinary field beside any `rowKeyField` misses rows (on personal data it is refused). The key of a view that has rows can't be changed (refused at the start from
   pocketcqrs v0.52.0, dotnetcqrs 0.67.0): give the view a new name.
+- **When one row is meant for two streams** (an entry carried into the next year), or no two can carry the same id, the view says so in
+  `rowsSharedBecause` (schema 6.10.0; pocketcqrs v0.55.0, dotnetcqrs 0.70.0). Without it both refuse the document.
 - **Prove it:** somebody else sends the same id in their own stream, and mine stays. Example: eventmodelschema's `several-key-fields.json`.
 - **Status:** checked (the Journal). Found when entries moved to another stream: the lists were keyed by the entry's id alone.
 
